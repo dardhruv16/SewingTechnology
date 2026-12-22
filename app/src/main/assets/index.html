@@ -1,0 +1,927 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sewing Technology learning app</title>
+<meta name="claude:search" content="A phone-style study app for the CTS Sewing Technology trade, NSQF level 2.5. Learners read short topic lessons, track course completion, take quizzes and a mock exam, and explore stitches and sewing machine parts. It works in English and Gujarati and looks like an iOS app.">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Gujarati:wght@400;500;600;700&display=swap" rel="stylesheet">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="SewTech">
+<style>
+/* iOS grouped-list layout: nav bar, large title, inset cards, tab bar */
+:root{color-scheme:light;--bg:#f2f2f7;--card:#fff;--text:#000;--text2:#6c6c70;--sep:#d8d8dd;--fill:#e5e5ea;--tint:#0066d6;--green:#248a3d;--red:#d70015;--bar:rgba(249,249,249,.92);--font:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,"Noto Sans Gujarati",sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#000;--card:#1c1c1e;--text:#fff;--text2:#a1a1a6;--sep:#38383a;--fill:#2c2c2e;--tint:#3b9bff;--green:#30d158;--red:#ff453a;--bar:rgba(22,22,22,.92)}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#000;--card:#1c1c1e;--text:#fff;--text2:#a1a1a6;--sep:#38383a;--fill:#2c2c2e;--tint:#3b9bff;--green:#30d158;--red:#ff453a;--bar:rgba(22,22,22,.92)}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+body{background:var(--bg);color:var(--text);font:17px/1.45 var(--font);-webkit-font-smoothing:antialiased}
+[hidden]{display:none!important}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0}
+:focus-visible{outline:3px solid var(--tint);outline-offset:-3px}
+header,nav{position:fixed;left:0;right:0;z-index:5;background:var(--bar);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+header{top:0;height:calc(86px + env(safe-area-inset-top));padding-top:env(safe-area-inset-top);border-bottom:.5px solid var(--sep);display:flex;flex-wrap:wrap;align-content:flex-start;align-items:center;justify-content:center}
+#navtitle{line-height:44px}
+#langs{flex-basis:100%;display:flex;max-width:320px;margin:0 16px;padding:2px;border-radius:9px;background:var(--fill)}
+#langs button{flex:1;font-size:14px;line-height:30px;border-radius:7px}
+#langs button[aria-pressed="true"]{background:var(--card);font-weight:600;box-shadow:0 1px 3px #0003}
+#navtitle{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:55%}
+#back{position:absolute;top:env(safe-area-inset-top);left:8px;color:var(--tint);min-height:44px;padding:0 8px}
+main{max-width:600px;margin:0 auto;padding:calc(98px + env(safe-area-inset-top)) 16px calc(92px + env(safe-area-inset-bottom))}
+nav{bottom:0;border-top:.5px solid var(--sep);display:flex;justify-content:center;padding-bottom:env(safe-area-inset-bottom)}
+nav button{flex:1;max-width:110px;padding:7px 0 5px;color:var(--text2);font-size:11px;display:flex;flex-direction:column;align-items:center;gap:2px}
+nav button[aria-current="true"]{color:var(--tint)}
+nav svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+h1{font-size:30px;line-height:1.15;letter-spacing:-.02em;margin:8px 0 4px;text-wrap:balance}
+h2{font-size:13px;font-weight:600;color:var(--text2);margin:24px 16px 7px}
+.sub,.foot{color:var(--text2);font-size:14px}
+.foot{margin:8px 16px}
+.card,.group{background:var(--card);border-radius:14px}
+.card{display:block;width:100%;padding:16px;margin:12px 0;text-align:left}
+.card p{margin-top:6px}
+.card ol{padding-left:20px;margin-top:8px}
+small{display:block;color:var(--text2);font-size:13px;line-height:1.35}
+.group{overflow:hidden}
+.row{display:flex;align-items:center;gap:12px;width:100%;min-height:48px;padding:10px 16px;text-align:left;text-decoration:none;color:inherit;border-bottom:.5px solid var(--sep)}
+.row:last-child{border-bottom:0}
+.rt{flex:1;min-width:0}.rt b{font-weight:500;display:block}
+.rr{color:var(--text2);font-variant-numeric:tabular-nums}
+.chev{color:var(--text2);opacity:.6;flex:none}
+.ic{width:30px;height:30px;border-radius:8px;flex:none;display:grid;place-items:center;color:#fff;font-size:15px;font-weight:700}
+.kv{justify-content:space-between}.kv span{color:var(--text2)}.kv b{font-weight:500;text-align:right}
+.hero{display:flex;gap:16px;align-items:center}.hero>div{flex:1;min-width:0}
+.ring{flex:none}
+.bar{display:grid;grid-template-columns:1fr auto;font-size:12px;margin-top:7px;font-variant-numeric:tabular-nums}
+.bar i,.prog{grid-column:1/-1;height:5px;border-radius:3px;background:var(--fill);overflow:hidden;display:block}
+.bar s,.prog s{display:block;height:100%;background:var(--tint)}
+.primary{display:block;width:100%;background:var(--tint);color:#fff;border-radius:14px;padding:14px;font-weight:600;margin:14px 0}
+:root[data-theme="dark"] .primary{color:#001a33}
+.primary.done{background:var(--fill);color:var(--green)}
+.pair{display:flex;justify-content:space-between;gap:12px;margin:12px 0}
+.pair button{background:var(--card);color:var(--tint);border-radius:12px;padding:12px 20px;font-weight:600}
+.link{color:var(--tint);padding:6px 0;text-align:left}
+.center{display:block;width:100%;text-align:center;margin-top:8px}
+.danger{color:var(--red)}
+input[type=search],input[type=number],select{width:100%;background:var(--card);border:1px solid var(--sep);border-radius:10px;padding:10px 12px;margin-top:8px}
+.form label{display:block;margin-bottom:10px;font-size:14px}
+output{display:block;font-size:22px;font-weight:700}
+.sw{appearance:none;-webkit-appearance:none;width:51px;height:31px;border-radius:16px;background:var(--fill);position:relative;flex:none;cursor:pointer;transition:background .2s}
+.sw::after{content:"";position:absolute;width:27px;height:27px;top:2px;left:2px;border-radius:50%;background:#fff;box-shadow:0 2px 4px #0004;transition:left .2s}
+.sw:checked{background:var(--green)}.sw:checked::after{left:22px}
+summary{cursor:pointer;font-weight:500}
+.ans{color:var(--green);font-weight:600}.bad{color:var(--red)}
+.meta{display:flex;justify-content:space-between;color:var(--text2);font-size:14px;margin:8px 0;font-variant-numeric:tabular-nums}
+.qq{font-size:19px}
+.opt.picked{box-shadow:inset 0 0 0 2px var(--tint)}
+.opt.right{background:color-mix(in srgb,var(--green) 22%,transparent)}
+.opt.wrong{background:color-mix(in srgb,var(--red) 22%,transparent)}
+.flash{min-height:230px;text-align:center;display:flex;flex-direction:column;justify-content:center;gap:12px}
+.flash b{font-size:24px}
+.draw,.machine{width:100%;height:auto;display:block;margin:8px 0}
+.pin{cursor:pointer}.pin circle{fill:var(--tint)}.pin text{fill:#fff;font-size:12px;font-weight:700;text-anchor:middle}.pin.on circle{fill:var(--red)}
+#sheet{position:fixed;inset:0;z-index:9;background:#0007;display:flex;align-items:flex-end;justify-content:center;padding:12px}
+#sheet>div{background:var(--card);border-radius:18px;padding:18px;width:100%;max-width:560px;text-align:center}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header><button id="back" hidden>‹ Back</button><span id="navtitle">Sewing Technology</span><div id="langs" role="group" aria-label="Language / ભાષા"><button data-lang="en" lang="en">English</button><button data-lang="gu" lang="gu">ગુજરાતી</button></div></header>
+<main id="view"><h1>Sewing Technology</h1><p>Loading your course…</p></main>
+<nav aria-label="Main">
+<button data-go="home"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10"/></svg>Home</button>
+<button data-go="learn"><svg viewBox="0 0 24 24"><path d="M12 6c-2-2-6-2-9-1v14c3-1 7-1 9 1 2-2 6-2 9-1V5c-3-1-7-1-9 1zM12 6v14"/></svg>Learn</button>
+<button data-go="lab"><svg viewBox="0 0 24 24"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8.5 8L20 18M8.5 16L20 6"/></svg>Lab</button>
+<button data-go="exam"><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6zM9 13l2 2 4-4"/></svg>Exam</button>
+<button data-go="info"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg>Info</button>
+</nav>
+<div id="sheet" hidden></div>
+<script>
+/* Syllabus content. T(title, kind, explanation, "point~point", [ "question|correct|wrong|wrong|wrong" ]) */
+const T=(t,k,d,p,q)=>({t,k,d,p:p.split('~'),q:q.map(s=>s.split('|'))});
+const UNITS=[
+{id:'u1',code:'LO 1',name:'Hand stitches, tools and machines',p:160,th:42,color:'#007aff',
+check:['Followed safety rules and sat correctly','Threaded machine and wound bobbin without help','Stitch lines straight, even and on the mark','Tools kept back in place, machine cleaned'],
+topics:[
+T('Institute and trade introduction','T','Sewing Technology is a one-year trade that teaches you to measure, draft, cut, stitch, finish and check garments. After it you can work as a tailor, sampling tailor or dress maker, join a garment factory or start your own shop.','Know the workshop layout and rules~Job roles: General Tailor, Sampling Tailor, Dress Maker~Certificate: National Trade Certificate (NTC) after the All India Trade Test',['Which certificate is given after passing the CTS trade test?|National Trade Certificate (NTC)|National Apprenticeship Certificate|Diploma in Engineering|School Leaving Certificate']),
+T('Safety precautions and first aid','T','Most sewing-room injuries come from needles, scissors, irons, moving belts and electricity. Work calmly, keep the area clean and switch off the machine before cleaning or repair.','Keep fingers away from the needle; use the eye guard and finger guard~Hand scissors over with the handles towards the other person~Switch off power first if someone gets an electric shock~Cool a minor burn under running water for about 20 minutes',['What is the first step when a person is getting an electric shock?|Switch off the power supply|Pull the person by the hand|Pour water on them|Give them food','First aid for a minor iron burn is to|cool it under running water|apply ice directly for an hour|rub it with cloth|burst the blister']),
+T('Trade terminology','T','Common shop-floor words help you follow instructions quickly. A seam joins fabric, seam allowance is the margin beyond the stitch line, ease is extra room for comfort, and SPI means stitches per inch.','Notch: small cut or mark used to match pieces~Selvedge: finished lengthwise edge of fabric~Basting (tacking): temporary stitch~Toile (muslin): trial garment',['What does SPI mean?|Stitches per inch|Seams per item|Stitch pressure index|Sewing process instruction','A temporary stitch used to hold layers is called|basting|top stitching|hemming|bar tacking']),
+T('Measuring and drafting tools','T','Accurate tools give an accurate fit. The measuring tape takes body measurements, while the tailor square, scales and French curves help draw straight and curved lines on paper.','Measuring tape: usually 150 cm / 60 inch~L-square: right angles~French curve: armhole and neckline shapes~Hip curve: side seams and hips',['Which tool is used to draw armhole and neckline curves?|French curve|L-square|Metre rod|Seam ripper','The standard length of a tailor measuring tape is|150 cm|50 cm|300 cm|100 inch']),
+T('Marking and cutting tools','T','Markings transfer the pattern to fabric, and sharp cutting tools keep edges clean. Use fabric shears only for fabric so they stay sharp.','Tailor chalk and tracing wheel with carbon paper~Shears: long blades for fabric~Pinking shears: zig-zag edge that reduces fraying~Thread clipper and seam ripper',['Pinking shears are used to|give a zig-zag edge that reduces fraying|cut buttonholes|sharpen needles|mark darts','A tracing wheel is used to|transfer pattern markings to fabric|press seams|wind the bobbin|measure the waist']),
+T('Sewing and finishing tools','T','Small aids protect your hands and improve finish. A thimble pushes the hand needle, and pressing tools shape the garment at every stage.','Thimble, pin cushion, needle threader~Point turner for corners and collar tips~Steam iron, sleeve board, tailor ham~Press each seam before crossing it with another',['A thimble is used to|protect the finger while pushing a hand needle|cut thread|hold the bobbin|measure hems','A tailor ham is used for pressing|curved areas such as darts|flat bed sheets|zips only|buttons']),
+T('Measurement on a dress form','P','Practise on a dummy before measuring people. Tie a tape at the waist, then take round measurements parallel to the floor and length measurements straight.','Round: bust/chest, waist, hip~Length: shoulder to waist, full length, sleeve length~Write each value at once in the chart',['Round measurements should be taken with the tape|parallel to the floor|slanting|very tight|loose and hanging']),
+T('Fibres and fabrics','T','Fibres are natural (cotton, linen, silk, wool), regenerated (viscose) or synthetic (polyester, nylon, acrylic). Fabrics are mainly woven, knitted or non-woven.','Cotton and linen: plant fibres~Silk and wool: animal protein fibres~Burn test: cotton smells like paper, wool and silk like hair, polyester melts into a hard bead~Woven = warp + weft; knitted = loops and stretches',['Which is an animal fibre?|Silk|Cotton|Jute|Polyester','In a burn test, which fibre smells like burning hair?|Wool|Cotton|Nylon|Viscose','Which fabric is made by interlocking loops?|Knitted|Woven|Non-woven|Felted']),
+T('Weaves and weave samples','P','The weave decides the look and strength of woven cloth. Make paper-strip samples to see how warp and weft cross each other.','Plain weave: one over, one under; e.g. poplin~Twill: diagonal lines; e.g. denim~Satin: long floats, smooth shine',['Denim is usually made with which weave?|Twill|Plain|Satin|Leno','Which weave has long floats and a shiny surface?|Satin|Plain|Twill|Basket']),
+T('Needle and thread selection','T','Match needle and thread to the fabric. Fine cloth needs a thin needle and fine thread; thick cloth needs a heavier needle.','Machine sizes: 9-11 (65-75) fine, 14 (90) medium, 16-18 (100-110) heavy~Industrial lock stitch needle system: DB x 1~Ball-point needle for knits~Thread fibre and colour should suit the fabric',['Which machine needle size suits heavy denim?|16 or 18|9|10|11','Which needle point is preferred for knitted fabric?|Ball point|Sharp leather point|Wedge point|Blunt darning']),
+T('Broken needle policy','T','A broken needle piece left in a garment can injure the wearer. Factories replace a needle only after all the broken pieces are found and recorded.','Stop the machine and collect every piece~Hand the pieces to the supervisor~Enter it in the needle register~If a piece is missing, separate and check the garments',['Under the broken needle policy a new needle is issued only after|all broken pieces are collected and recorded|the shift ends|the operator pays for it|the garment is packed']),
+T('Fabric grain, selvedge and straightening','T','Lengthwise grain (warp) runs along the selvedge and stretches least. Crosswise grain (weft) runs across, and true bias at 45 degrees stretches most. Cloth must be straight on grain before cutting.','Straighten ends by pulling a weft thread or cutting on it~Correct skew by pulling diagonally~Cutting off grain makes garments twist',['Fabric stretches the most along the|true bias|lengthwise grain|selvedge|crosswise grain','The finished lengthwise edge of fabric is the|selvedge|hem|bias|placket']),
+T('Shrinkage and fabric preparation','T','Many fabrics shrink after washing. Pre-shrink by soaking, drying in shade and pressing before you mark and cut.','Test a measured square: wash, dry, measure again~Cotton usually shrinks more than polyester~Press out creases before layout',['Why is cotton pre-shrunk before cutting?|So the finished garment keeps its size|To change its colour|To make it waterproof|To add stretch']),
+T('Market survey and swatch file','P','Visit fabric shops, collect small samples and note name, fibre, width, price and use. This file builds your sense for choosing material.','Label every swatch~Add a suitable garment and needle size~Update it through the year',['A swatch is|a small sample of fabric|a type of seam|a sewing machine part|a measuring unit']),
+T('Units and measuring techniques','T','Tailors use both centimetres and inches, so convert carefully. 1 inch is 2.54 cm, 1 yard is 36 inches (0.914 m) and 1 metre is about 39.37 inches.','Stick to one unit in one draft~Read the tape at eye level~Do not stretch an old tape; replace it',['One inch equals|2.54 cm|2 cm|3.5 cm|1.5 cm','One yard equals|36 inches|12 inches|39 inches|48 inches']),
+T('Ergonomic sitting and speed control','P','Sit centred on the needle bar, back straight, feet flat on the treadle and forearms level with the table. Learn to start, stop and control speed before stitching fabric.','Adjust chair height~Good light reduces eye strain~Rest your eyes and stretch in breaks',['While operating a machine you should sit|centred to the needle with back straight|to the far left of the needle|bent close over the needle|with feet off the treadle']),
+T('Parts of the lock stitch machine','T','The single needle lock stitch machine is the main machine of the trade. The needle carries the top thread, the hook catches it around the bobbin thread, and the feed dog moves the fabric.','Presser foot holds fabric down~Take-up lever pulls the stitch tight~Stitch regulator sets stitch length~Knee lifter raises the foot',['Which part moves the fabric forward?|Feed dog|Take-up lever|Spool pin|Hand wheel','Which part sets the length of the stitch?|Stitch regulator|Knee lifter|Bobbin case|Thread guard']),
+T('Stitch formation','T','In a lock stitch (type 301) needle and bobbin threads lock in the middle of the fabric, so it looks the same on both sides. A chain stitch uses loops and can be pulled out easily.','Balanced tension hides the lock inside the layers~Loose top tension gives loops underneath~Overlock (504) wraps the edge',['A lock stitch is formed by|needle thread and bobbin thread|one thread only|three loopers|a hand needle','Loops of thread under the fabric usually mean|upper tension is too loose|the lamp is off|the chair is low|the fabric is pre-shrunk']),
+T('Threading and bobbin winding','P','Wrong threading is the most common cause of thread breaks. Follow the guide order, keep the presser foot up while threading the tension discs and wind the bobbin evenly.','Spool pin, guides, tension discs, check spring, take-up lever, needle~Insert bobbin so it turns the correct way~Pull up the bobbin thread before sewing',['The presser foot is kept up while threading so that|the thread seats between the tension discs|the motor stops|the needle gets oiled|the feed dog rises']),
+T('Practice on paper and fabric','P','Start without thread on paper, then stitch on fabric. Follow printed lines to train hand and foot together.','Straight and square lines~Zig-zag lines and pivot turns~Circle, semicircle and spiral~Pivot with the needle down in the fabric',['While turning a sharp corner the needle should be|down in the fabric|raised fully|removed|unthreaded']),
+T('Care and maintenance of machines','T','Daily cleaning and oiling keep stitches even and prevent damage. Lint collects around the feed dog and hook.','Brush lint daily~Oil the marked points and check oil level~Run on waste cloth after oiling~Cover the machine after work',['After oiling a machine you should first|stitch on waste cloth|stitch the customer garment|heat the machine|remove the belt']),
+T('Trouble-shooting','T','Check the simple causes first: needle, threading and tension. Then check timing with your instructor.','Skipped stitches: bent, blunt or wrongly fitted needle~Thread break: tight tension, wrong threading, burr~Needle break: pulling fabric or wrong size~Puckering: tight tension or unsuitable stitch length',['Skipped stitches are most often caused by|a bent or wrongly fitted needle|a long measuring tape|too much light|a clean bobbin case','Pulling the fabric hard while sewing can cause|needle breakage|better finish|oil saving|shorter thread']),
+T('Types of industrial sewing machines','T','Each special machine does one job fast and well. Factories arrange them in the order of operations.','Single needle lock stitch: general seams~Double needle: two parallel rows~Bar tack: reinforcing stress points~Feed-off-the-arm: felled seams on jeans and shirts~Buttonhole and button sewing machines',['Which machine strengthens stress points like pocket corners?|Bar tack machine|Overlock machine|Button sewing machine|Steam press','Which machine is used for felled seams on jeans legs?|Feed-off-the-arm double needle|Buttonhole machine|Bar tack machine|Embroidery frame']),
+T('Overlock machine','P','An overlock machine trims the edge and covers it with thread in one pass. The 3-thread type uses one needle and two loopers.','Thread the lower looper, upper looper and needle in order~Adjust tension one thread at a time~Clean the knife area often',['A 3-thread overlock uses|one needle and two loopers|three needles|two bobbins|one bobbin and one hook','The knife of an overlock machine|trims the fabric edge|winds the bobbin|presses the seam|marks notches']),
+T('Basic garment analysis','T','Study a ready garment before making one. List its parts, seams, stitches, fasteners and fabric.','Count components~Identify seam and hem types~Note measurements~Decide the order of stitching',['Garment analysis mainly helps you to|plan components and order of operations|dye the fabric|repair the motor|print labels']),
+T('Marketing research steps','T','A market survey follows a simple research process so that the findings are useful.','Define the problem and research objective~Plan the research: what, where, whom, how~Collect the needed information~Carry out the plan, study results and report',['The first step of marketing research is to|define the problem and objective|write the report|buy the fabric|set the price']),
+T('Machine needle','T','A machine needle has a butt, shank, shoulder, blade, long groove, short groove, scarf, eye and point. Each part helps form the stitch without breaking thread.','Long groove guides the thread down~Scarf lets the hook pass close to the needle~Shank is held in the needle bar~Replace bent or blunt needles',['The part of a machine needle held in the needle bar is the|shank|eye|point|scarf']),
+T('Sewing thread','T','Thread may be cotton, polyester, core-spun, silk or nylon. Choose it by fabric, strength, shade and use.','Ticket number: higher number usually means finer thread~S and Z show twist direction~Core-spun: polyester core with cotton or polyester wrap',['A strong all-purpose thread with a polyester core is|core-spun thread|darning wool|jute twine|basting cotton']),
+T('Overlock trouble-shooting','T','Check threading, needle, tension and knife before calling for repair.','Loose edge loops: adjust looper tension~Skipped stitches: new needle and correct threading~Ragged edge: blunt or wrongly set knife~Thread break: follow the threading order again',['A ragged edge from an overlock machine usually points to|a blunt or wrongly set knife|a new needle|good tension|a clean machine']),
+]},
+{id:'u2',code:'LO 2',name:'Seams, fullness, necklines, plackets, pockets, collars, sleeves',p:230,th:60,color:'#af52de',
+check:['Seam width even from start to end','Curves and corners lie flat without puckers','Both sides of a pair match','Raw edges hidden or finished, sample pressed'],
+topics:[
+T('Seam classification and properties','T','A seam joins two or more layers. Main classes are superimposed, lapped, bound, flat and edge-finished seams. A good seam is strong, smooth, neat and suited to the fabric.','Superimposed: layers stacked, e.g. plain seam~Lapped: edges overlap, e.g. felled seam~Bound: edge wrapped in a strip~Flat: edges butted together',['A plain seam belongs to which class?|Superimposed|Bound|Flat|Ornamental','In a lapped seam the fabric edges|overlap each other|only touch|are wrapped in a strip|are left apart']),
+T('Plain seam and seam finishes','P','The plain seam is stitched with right sides facing and then pressed open. Its raw edges need a finish to stop fraying.','Straight and curved plain seams~Clip inward curves, notch outward curves~Finishes: pinked, overlocked, turned and stitched, bound',['Before stitching a plain seam, the fabric is usually placed with|right sides facing|wrong sides facing|one layer only|edges apart','Clipping or notching a curved seam helps it to|lie flat|become thicker|stretch permanently|change colour']),
+T('Self-enclosed seams','P','These seams hide the raw edges inside, so they suit sheer fabric and garments washed often.','French seam: stitched twice, for sheer fabric~Flat felled: very strong, shirts and jeans~Mock French: looks like French seam',['Which seam is best for sheer fabric like organdie?|French seam|Lapped zip seam|Pinked plain seam|Butted seam','Jeans and sportswear often use the|flat felled seam|French seam|slot seam|hand overcast seam']),
+T('Top stitched, corded and decorative seams','P','Seams can also decorate. Top stitching shows on the right side, and a cord or piping in the seam gives a raised line.','Use a guide foot for even top stitching~Cording foot holds the cord close~Lapped and slot seams as design lines',['A raised decorative line in a seam is made by inserting|cord or piping|extra buttons|tailor chalk|carbon paper']),
+T('Presser feet and sewing aids','T','Attachments save time and give uniform results. Change the foot to suit the job.','Zipper and cording foot~Hemmer foot rolls a narrow hem~Guides keep a fixed seam width~Folders turn binding automatically',['Which foot turns a narrow rolled hem?|Hemmer foot|Zipper foot|Walking foot|Buttonhole foot','A folder attachment is mainly used to|fold and apply binding|oil the hook|wind bobbins|measure fabric']),
+T('Darts','P','A dart is a stitched wedge that shapes flat cloth around the bust, waist, shoulder or elbow. It tapers to nothing at the point.','Stitch from wide end to point~Do not backstitch at the point; tie the threads~Press bust darts downward, vertical darts to the centre',['A dart should be stitched|from the wide end to the point|from the point outward only|across its middle|as a zig-zag line','Darts are used to|shape fabric to body curves|fasten openings|finish hems|mend holes']),
+T('Pleats','P','Pleats are measured folds that give fullness and movement. They are pinned, basted and pressed before stitching.','Knife pleat: all face one way~Box pleat: two folds facing away~Inverted pleat: two folds facing each other',['Pleats where two folds face each other are|inverted pleats|knife pleats|box pleats|accordion pleats','Knife pleats|all face the same direction|face each other|have no folds|are cut open']),
+T('Tucks','P','A tuck is a fold stitched along its length, used for decoration or to control fullness. Mark spacing carefully.','Pin tuck: very narrow~Spaced and blind tucks~Cross tucks form squares',['A very narrow stitched fold is called a|pin tuck|box pleat|flare|godet']),
+T('Gathers, shirring, flare and frills','P','Gathers draw fabric into soft fullness. Shirring is several rows of gathers, flare comes from the cut, and frills or ruffles are gathered strips.','Use two long rows of loose stitch and pull the bobbin threads~Elastic thread gives elastic shirring~Cut a frill 1.5 to 3 times the finished length',['Several parallel rows of gathering are called|shirring|tucking|binding|darting','For gathering by machine the stitch length should be|long|very short|zero|reversed']),
+T('Hand needles and threads','T','Hand needle numbers work in reverse: a bigger number means a finer needle. Choose the type for the task.','Sharps: general sewing~Betweens: short, fine work~Milliners: long, for basting~Crewel: long eye for embroidery~Darning needle: long and large eye',['Which hand needle size is the finest?|No. 10|No. 3|No. 5|No. 1','A needle with a long eye used for embroidery is|crewel|between|sharps|ball point']),
+T('Hand stitches','P','Hand stitches are temporary, joining, finishing or decorative. See them drawn in the Stitch Lab.','Temporary: even and uneven basting~Running and back stitch for joining~Hemming and slip stitch for hems~Blanket, herringbone, chain for edges and design',['Which is the strongest hand stitch for joining?|Back stitch|Running stitch|Basting|Slip stitch','Which stitch is nearly invisible on a hem?|Slip stitch|Chain stitch|Blanket stitch|Herringbone on the right side']),
+T('Hems','P','A hem finishes the lower edge and gives it weight. Its width depends on the fabric and the shape of the edge.','Faced, edge stitched, double stitched, band~Eased hem for curves~Mitred hem for neat square corners~Narrow hem for flared edges',['A mitred hem is used at|corners|necklines only|armholes|buttonholes','Extra fullness at a curved hem is removed by|easing|shirring with elastic|adding buttons|stretching it']),
+T('Corner making','P','Neat corners need bulk removed and a sharp turn. Trim diagonally before turning.','Self-turned corner~Corner with an additional strip~Mitred corner~Use a point turner gently',['Before turning a stitched corner you should|trim the allowance diagonally|add more layers|cut through the stitches|leave it bulky']),
+T('Casing and drawstring','P','A casing is a tunnel that holds elastic or a drawstring, found on waists and sleeves.','Inside applied or outside applied~Heading: frill above the casing~Width = elastic width plus a little ease~Use a safety pin to thread',['A casing is used to hold|elastic or drawstring|buttons|a zip only|shoulder pads']),
+T('Facings and bindings','P','Facing finishes a raw edge by turning to one side, while binding wraps the edge and shows on both sides. Curved edges need bias strips.','Bias facing, shaped facing, combination facing~Outside facing and self facing~Under-stitch facing so it stays inside~Piping adds a thin raised edge',['Strips for binding curved edges are cut on the|bias|lengthwise grain|selvedge|crosswise grain','A finish that wraps the edge and shows on both sides is|binding|facing|darting|hemming stitch']),
+T('Necklines','P','Neckline shape changes the whole look. Stay-stitch first so it does not stretch.','Round, U, V, square~Boat and sweetheart~Finish with facing or binding~Clip curves before turning',['Stay stitching a neckline is done to|prevent stretching|decorate it|attach buttons|shorten it','A neckline that runs wide from shoulder to shoulder is the|boat neck|V neck|sweetheart|keyhole']),
+T('Plackets','P','A placket is a finished opening that lets you put a garment on. Fasteners are fixed on it.','Faced and continuous bound placket~One-piece and two-piece, with or without pleat~Common on sleeves, shirt fronts and children wear',['A placket is|a finished opening in a garment|a kind of dart|a pressing tool|a lower hem']),
+T('Zipper plackets','P','Use a zipper foot to stitch close to the teeth. The zip type depends on the garment.','Lapped: one flap covers the zip~Fly front: trousers and jeans~Open end: jackets~Invisible: skirts and dresses~Visible or exposed: design feature',['Which zip comes apart fully at both sides?|Open end zip|Invisible zip|Closed end zip|Lapped zip','Trouser front openings usually use a|fly front zipper|open end zip|drawstring facing|boat placket']),
+T('Pockets','P','Pockets are useful and decorative. Mark positions on both sides so a pair matches.','Patch: stitched on top~In-seam: hidden in side seam~Cut or slash: welt, bound and flap types~Bar tack the corners',['A pocket stitched on the outside of the garment is a|patch pocket|in-seam pocket|welt pocket|hidden pocket','An in-seam pocket is set|inside a seam line|on top of the front|through a slash|on the collar']),
+T('Collars','P','A collar frames the face. Its main parts are upper collar, under collar, interlining and sometimes a stand. Cut the under collar slightly smaller so the seam rolls under.','Flat: Peter Pan, sailor~Stand: mandarin or Chinese~Shirt collar with stand~Shawl and roll collars',['A Peter Pan collar is a|flat collar|stand collar|shawl collar|raglan','A mandarin collar is a|stand collar|flat collar|sailor collar|cowl']),
+T('Sleeves and cuffs','P','Sleeves may be set-in or cut with the bodice. Ease the sleeve cap smoothly into the armhole. A cuff finishes the sleeve end.','Set-in, puff, bell, cap~Raglan: seam runs from neck to underarm~Kimono/magyar: cut in one with bodice~Lengths: cap, short, elbow, three-quarter, full',['A sleeve whose seam runs from neckline to underarm is|raglan|puff|set-in|cap','A sleeve cut in one piece with the bodice is|kimono sleeve|set-in sleeve|puff sleeve|bishop sleeve with cuff']),
+T('Ruffles and frills: straight and circular','P','A straight frill is a strip gathered along one edge. A circular frill is cut in a ring so it flares without gathers.','Straight: cut on length, cross or bias, then gather~Circular: inner curve is joined, outer curve ripples~Used on necklines, hems, sleeves and kids wear',['A frill that flares without any gathering is the|circular frill|straight gathered frill|box pleat|pin tuck']),
+]},
+{id:'u3',code:'LO 3',name:'Fasteners and trimmings',p:10,th:6,color:'#ff9500',
+check:['Fasteners placed at marked, matching points','Stitches secure and hidden where needed','Buttonhole size suits the button'],
+topics:[
+T('Trimmings and their uses','T','Trimmings are materials added for function or decoration, such as buttons, hooks, lace, tape, elastic, labels and zips.','Match colour, weight and wash care~Test before mass use~Plan them in the cost',['Which of these is a trimming?|Lace|Feed dog|Tracing wheel|Pressing table']),
+T('Buttons, hooks, eyes and press studs','P','Each fastener suits a different strain. Stitch through enough layers and lock the thread.','Make a thread shank on thick fabric~Hook and eye: waistbands and blouses~Press stud: light strain openings~Ball part of stud goes on the overlapping side',['A thread shank under a button is needed to|leave room for the overlapping layer|reduce strength|hide the zip|shorten the thread','Sari blouse openings commonly use|hooks and eyes|open end zips|rivets|drawstrings']),
+T('Hand made buttonholes','P','Mark the length as button diameter plus thickness, stitch a guide, cut, then work close buttonhole stitches.','Horizontal for fitted areas with strain~Vertical for plackets with many buttons~Bar the ends firmly',['Buttonhole length is about|button diameter plus thickness|half the button diameter|twice the placket width|the seam allowance','On a garment opening, buttonholes go on the|overlapping side|underlapping side|hem|back seam']),
+]},
+{id:'u4',code:'LO 4',name:'Mending',p:10,th:6,color:'#ff2d55',
+check:['Colour and grain matched','Repair flat with no pulling','Edges fully secured'],
+topics:[
+T('Darning','P','Darning rebuilds a worn area or small hole by weaving threads over and under.','Match thread to fabric~Extend into sound cloth~Do not pull tight~Use a darning needle',['Darning repairs a hole by|weaving threads across it|sewing a button over it|cutting it larger|using glue only']),
+T('Patching','P','Patching covers a larger damaged area with another piece of fabric.','Cut the patch on the same grain~Match print and shrinkage~Calico or print patch; hemmed or machine stitched',['For a large tear the better mending method is|patching|pinking|basting|shirring','A patch should be cut|on the same grain as the garment|always on the bias|from any waste without matching|smaller than the hole']),
+]},
+{id:'u5',code:'LO 5',name:'Ladies suit: draft and stitch',p:30,th:12,color:'#34c759',
+check:['Measurements transferred correctly to draft','All pieces labelled with grain and notches','Side seams, neckline and sleeves balanced','Pressed and folded neatly'],
+topics:[
+T('Measurements and draft for ladies suit','T','A suit has a kameez, a lower such as salwar or churidar, and usually a dupatta. Draft the kameez from bust, waist, hip, length, shoulder, armhole and sleeve measurements.','Front and back drafted on the fold~Add ease to body measurements~A common block takes one quarter of round measurements~Add seam and hem allowance before cutting',['In a front block drafted on fold, the bust width is usually based on|one quarter of bust plus ease|full bust|double the bust|half the waist only','Extra room added to body measurements for comfort is|ease|notch|selvedge|nap']),
+T('Pattern development','T','Develop style changes from the basic block: neckline, sleeve, side slit and length. Then add allowances and markings.','Keep the block unchanged; trace a copy~Mark grain line, notches, cut quantity~Check joining seams are equal',['A basic block (sloper) is a pattern that|has the basic fit without style details|is a finished garment|is used only for buttons|cannot be altered']),
+T('Stitching the ladies suit','P','Work in order: prepare pieces, darts, neckline, shoulders, sleeves, side seams and hem. Press after each step.','Neckline is easiest to finish while flat~Reinforce the side slit top~Stitch salwar belt, panels and bottom cuff (poncha)',['Which is normally done first on a kameez?|Darts|Hem of side seams|Final folding|Packing']),
+]},
+{id:'u6',code:'LO 6',name:'Figures, measurements, patterns and sketching',p:140,th:42,color:'#5856d6',
+check:['Figure proportion follows head units','Measurement chart complete and dated','Layout saves fabric and follows grain','Sketch shows front, back and details'],
+topics:[
+T('Eight head theory','T','Fashion drawing divides an adult figure into eight head lengths so the body stays in proportion.','1 chin, 2 bust, 3 waist, 4 hip/crotch~About 6 knee, 8 sole~Children have fewer heads',['In the eight head theory the total height equals|8 head lengths|5 head lengths|12 head lengths|3 head lengths','Compared with adults, a small child figure has|fewer head lengths|more head lengths|the same head lengths|no proportion']),
+T('Joints, muscles and figure types','T','Joints decide where clothes must allow movement. Figure type guides which lines flatter the wearer.','Joints: neck, shoulder, elbow, wrist, hip, knee, ankle~Types: tall, short, stout, thin~Vertical lines add height; horizontal lines add width',['Which lines make a person look taller?|Vertical|Horizontal|Wide circular|Broad checks','Which joint needs ease for a sleeve to bend?|Elbow|Ankle|Knee|Hip']),
+T('Sketching garments','P','Draw the figure lightly, add the garment, then details such as seams, pockets and fasteners. Keep a flat sketch of front and back.','Flat sketch helps the tailor~Show stitch lines as dashes~Note fabric and colour',['A flat sketch mainly shows|construction details of the garment|the price list|the machine motor|the weave of thread']),
+T('Body measurements: importance and method','T','Correct measurements give good fit and save fabric. Measure over well fitting clothes, in a fixed order, with the person standing naturally.','Importance: fit, comfort, less alteration~Do not pull the tape tight~Note posture and special points',['While measuring, the person should stand|upright and relaxed|bent forward|on one leg|holding breath tightly','The bust is measured|around the fullest part|under the chin|at the wrist|along the side seam']),
+T('Measurement charts and alterations','T','A chart records each customer or standard size. Record any change after fitting so the next order is right.','Include date and unit~Standard sizes S, M, L, XL~Allow margin for future alteration',['A size chart is useful mainly for|standard sizing and records|oiling machines|dyeing fabric|cutting thread']),
+T('Garment alterations','P','Alterations adjust a garment to the customer: shortening, lengthening, taking in or letting out. Try on, pin, then stitch.','Letting out needs spare seam allowance~Alter both sides equally~Check again after stitching',['Making a garment tighter is called|taking in|letting out|flaring|facing']),
+T('Patterns and pattern information','T','A paper pattern is a template for cutting. Each piece carries the information needed to cut and join it correctly.','Name, size, piece number, cut quantity~Grain line, fold line~Notches and drill marks~Seam allowance',['The arrow line on a pattern that is kept parallel to the selvedge is the|grain line|cutting line|fold line|hem line','Notches on a pattern are used to|match pieces while joining|decorate the hem|hold buttons|show price']),
+T('Pattern drafting terms and principles','T','Drafting draws a flat pattern from measurements; draping shapes cloth directly on a form. Balance, ease and accuracy are the key principles.','Block, style line, dart manipulation~Allowances added after shaping~Test with a toile',['Shaping fabric directly on a dress form to make a pattern is|draping|drafting|grading|spreading','Making a pattern in larger and smaller sizes is called|grading|fusing|basting|darning']),
+T('Layouts','P','A layout arranges pattern pieces on fabric before cutting. Aim for correct grain and least waste.','Lengthwise, crosswise, double and combination fold~Open layout for one-sided designs~One-way layout for napped or directional prints~Place large pieces first',['Fabric with a one-way print needs a|one-way (nap) layout|random layout|bias-only layout|layout ignoring direction','While laying out, which pieces are placed first?|Large pieces|Small facings|Loops|Pocket flaps']),
+T('Spreading methods and machines','T','Spreading lays many plies of fabric smoothly for bulk cutting. It can be manual, semi-automatic or automatic.','No tension in plies~Align edges~One-way or face-to-face spreading~Marker placed on top',['Laying many plies of fabric for bulk cutting is called|spreading|fusing|grading|shirring','A marker in the cutting room is|the planned arrangement of all pattern pieces|a coloured pen only|a button guide|a needle type']),
+]},
+{id:'u7',code:'LO 7',name:'Garment construction, fitting and quality',p:260,th:72,color:'#00a5b5',
+check:['Draft, estimate and layout done before cutting','Fit checked and corrected','No loose threads, stains or skipped stitches','Specification sheet matches the garment'],
+topics:[
+T('Sari petticoat','P','An underskirt made of 4, 6 or 8 panels (kalis) joined to a waistband with a drawstring.','Measure waist, hip and length~Join panels, then side slit (placket)~Attach belt casing and finish hem',['The panels of a petticoat are commonly called|kalis|cuffs|yokes|welts']),
+T('Ladies top and short kurti','P','A simple upper garment that builds on the bodice block, with choice of neckline and sleeve.','Measure bust, waist, hip, length, shoulder~Darts, neckline, shoulders, sleeves, sides, hem~Check armhole fit',['For a kurti, shoulder seams are joined|before setting an open sleeve|after final packing|only after hemming the sleeve|never']),
+T('Ladies suit construction','P','Kameez with salwar, churidar or pant. Churidar is cut on the bias to fit closely on the lower leg.','Estimate fabric for all pieces~Match prints on front and back~Fit check at bust, hip and seat',['A churidar is usually cut on the|bias|selvedge|fold of the lengthwise end only|crosswise grain only']),
+T('Nightwear','P','Loose, soft garments such as a nighty or night suit. Comfort and easy wash matter most.','Soft cotton or blends~Generous ease~Yoke, gathers and placket are common~Strong, smooth seams',['The most important quality of nightwear is|comfort|stiffness|tight fit|heavy trimming']),
+T('Sari blouse','P','A closely fitted garment, so measurement and darts must be exact. Common styles are 3-dart, 4-dart and princess cut.','Bust, under-bust, waist, blouse length, sleeve~Cross-cut pieces give better fit~Hook placket in front or back~Leave margin for letting out',['A sari blouse gets its close shape mainly from|darts|pleats at hem|drawstring casing|a fly zip']),
+T('Children dresses','P','Frocks, rompers and similar garments need soft fabric, room to grow and safe trims.','Avoid loose small parts and long cords~Easy openings at back or shoulder~Yoke, gathers, puff sleeve are common',['For infant wear you should avoid|loosely fixed small buttons|soft cotton|smooth seams|easy openings']),
+T('Gents kurta and pyjama','P','A loose straight kurta with side slits and pockets, worn with a pyjama with drawstring waist.','Measure chest, length, shoulder, sleeve, neck~Front placket and stand collar~Side pocket and slit reinforcement~Pyjama crotch and casing',['The pyjama waist is usually finished with a|casing with drawstring|fly zip|shawl collar|bias placket']),
+T('Casual shirt','P','Parts include front, back, yoke, collar, sleeves, cuffs, pocket and button placket.','Order: placket, pocket, yoke, shoulders, collar, sleeves, side seams, cuffs, hem~Flat felled or overlocked seams~Check collar points are equal',['The shaped piece across a shirt shoulder and upper back is the|yoke|gusset|kali|welt','Neck measurement is most important for the|collar|trouser hem|petticoat|pocket']),
+T('Trousers','P','Trousers need waist, seat, crotch, thigh, knee, bottom and length measurements. Fit at crotch and seat decides comfort.','Pockets and fly before joining legs~Waistband with interlining and loops~Bar tack stress points~Press crease line',['Which measurement is special to trouser fit?|Crotch depth|Armhole|Neck width|Bust point','Which is usually attached after the fly and seams of a trouser?|Waistband|Pattern paper|Marker|Swatch']),
+T('Fabric estimation','T','Estimate cloth before buying. It depends on measurements, fabric width, style, print direction and shrinkage.','Make a small layout to check~Add for hem, seams and shrinkage~Wider fabric usually needs less length',['Which factor affects how much fabric a garment needs?|Fabric width|Colour of chalk|Brand of iron|Chair height']),
+T('Fitting checks','T','A good fit is judged on five points: ease, line, grain, balance and set. Check while the wearer stands, sits and moves.','Ease: comfort~Line: seams straight where they should be~Grain: hangs correctly~Balance: level on both sides~Set: no unwanted wrinkles',['Unwanted wrinkles in a garment show a fault in|set|colour|label|trimming','Which is one of the standards of good fit?|Balance|Price|Packing|Brand']),
+T('Pressing, finishing and folding','P','Pressing is lifting and placing the iron with steam and pressure; ironing slides it. Finishing includes thread trimming, fasteners, pressing, folding and packing.','Test heat on a scrap~Cotton and linen take high heat; synthetics low~Use a press cloth on delicate fabric~Electric steam press for bulk work',['Which fabric needs the lowest iron temperature?|Nylon|Cotton|Linen|Jute','Trimming loose threads is part of|finishing|drafting|spreading|measuring']),
+T('Special industrial machines','P','Practise on double needle, buttonhole, button sewing, zig-zag, bar tack and feed-off-the-arm machines.','Set up on scrap first~Keep guards in place~Never reach under the clamp while running',['A zig-zag machine is useful for|attaching lace and elastic|pressing collars|cutting plies|fusing']),
+T('Mass production and sequence of operations','T','In a factory each operator does a few operations. An operation breakdown lists them in order with the machine needed.','Small parts are prepared first, then assembled~Bundles move along the line~Balancing avoids waiting~Sample approved before bulk',['An operation breakdown is|the list of sewing steps in order with machines|a machine repair bill|a damaged garment|a fabric test','The tailor who makes the first trial garment in industry is a|sampling tailor|spreader|packer|dyer']),
+T('Stains and stain removal','T','Identify the stain first: vegetable, animal, grease, mineral or dye. Treat it fresh, test on a hidden spot and work from outside to centre.','Blood: cold water, never hot~Grease: absorb, then detergent or solvent~Rust: lemon juice and salt~Chewing gum: harden with ice and scrape~Ink: spirit',['A fresh blood stain should be washed with|cold water|boiling water|hot iron|oil','Which helps remove a rust stain from white cotton?|Lemon juice and salt|Milk|Machine oil|Starch','Chewing gum is removed by first|hardening it with ice|ironing it in|soaking in hot oil|rubbing hard with a wet hand']),
+T('Garment checking and correction','T','Check every garment against its specification: measurements, stitching, stains, fabric faults and trims. Mark defects and send them for correction.','Check from top to bottom, outside then inside~Critical, major and minor defects~Re-check after repair',['A defect that can harm the wearer, like a needle left inside, is|critical|minor|acceptable|decorative','Garment measurements are checked against the|specification sheet|attendance sheet|oil chart|fee receipt']),
+T('Quality control and inspection','T','Quality control plans and checks work so products meet the standard. It prevents defects instead of only finding them.','Need: customer satisfaction, less waste and rework~Stages: raw material, in-process, final~Types: full or sample inspection~Quality controller records and reports',['Inspection done while garments are being stitched is|in-process inspection|raw material inspection|final audit after shipping|market survey','The main aim of quality control is to|meet the set standard and prevent defects|increase wastage|skip checking|raise machine noise']),
+T('Cutting machines','T','Bulk cutting uses powered machines. Pick the type for the lay height and shape.','Straight knife: most common, high lays~Round knife: straight lines, low lays~Band knife: accurate small parts~Die cutter and computer or laser cutting',['Which is the most common portable cutting machine for high lays?|Straight knife|Buttonhole machine|Overlock|Bar tack','A band knife machine is best for|accurate cutting of small parts|sewing buttons|pressing pleats|winding thread']),
+T('Fusing technology','T','Fusing bonds an interlining coated with resin to fabric. It gives shape to collars, cuffs, plackets and waistbands.','Three controls: temperature, pressure, time~Too much heat may cause strike-through or shine~Test peel strength',['The three main controls in fusing are|temperature, pressure and time|thread, needle and oil|size, price and colour|warp, weft and bias','Fusible interlining is commonly used in|collars and cuffs|drawstrings|darning thread|zip teeth']),
+T('Pressing: tools, methods and importance','T','Pressing sets seams and shape and gives a professional finish. It is done during stitching and again at the end.','Tools: steam iron, pressing table, sleeve board, tailor ham, seam roll, press cloth~Methods: dry pressing, steam pressing, top pressing~Control heat, moisture, pressure and time',['Pressing during construction is important because it|sets seams and shape for a neat finish|removes the need for stitching|cuts the fabric|makes needles sharp']),
+T('Trial room: need and specification','T','A trial room lets the customer try the garment in private so fit can be checked and alterations marked.','Privacy with a door or thick curtain~Good even lighting and ventilation~Full-length mirror, more than one angle if possible~Hooks, stool, clean floor and enough space~No cameras',['The most essential feature of a trial room is|privacy with a full-length mirror|a sewing machine|a cutting table|a fabric rack']),
+T('Sketching and drafting: ladies wear','P','For tops, short kurtis, suits, nightwear (one or two piece) and sari blouses: sketch front and back, list measurements, then draft the pieces.','Start from the bodice block~Mark neckline, dart, sleeve and length changes~Label grain, notches and cut quantity',['Before drafting a garment you should first|sketch it and list its measurements|stitch the hem|press it|pack it']),
+T('Kids wear: newborn, toddler and kids','P','Choose the style by age. Newborns need very soft, easy-open garments; toddlers need room to move; older kids need strength and style.','Newborn: jhabla, romper; few seams, no scratchy trims~Toddler: frock, romper; easy opening, room for nappy~Kids: frock, shirt, shorts; growth allowance~Sketch, draft, estimate, cut, sew, check fit',['The best choice for a newborn garment is|soft cotton with easy opening|stiff denim|heavy zari work|tight elastic at the neck']),
+T('Sketching and drafting: gents wear','P','For kurta, pyjama, casual shirt and trousers: sketch, take measurements, then draft each part with allowances.','Shirt: front, back, yoke, sleeve, collar, cuff, pocket~Trousers: front, back, waistband, fly, pockets~Check that joining edges match',['Which is a part drafted for a casual shirt?|Yoke|Kali|Churidar leg|Sari fall']),
+]},
+{id:'pr',code:'Project',name:'Final project: four garments',p:0,th:0,color:'#a2845e',
+check:['Four garments chosen and approved','Specification sheet for each','Pattern for each','Finished, pressed garments'],
+topics:[
+T('Planning the project','P','Choose any four garments you studied. For each, prepare a specification sheet, a pattern and the finished garment.','Pick a mix that shows different skills~Make a time plan~Keep photos and notes as a portfolio',['The trade project asks you to make how many garments?|Four|One|Two|Ten']),
+T('Specification sheet','T','A specification sheet tells anyone how to make the garment exactly.','Flat sketch front and back~Size and measurements with tolerance~Fabric, trims, thread~Seam and stitch types, SPI~Cost',['A specification sheet includes|sketch, measurements, fabric and trims|only the student name|only the price|examination date']),
+]},
+];
+const ESU=(name,hrs,topics)=>({name,hrs,topics});
+const ES=[
+ESU('Foundations of employability skills',4,[
+T('Employability skills and future of work','T','These are skills useful in every job: communication, teamwork, problem solving, digital use and a learning habit.','They help you get and keep a job~Work is changing with technology',['Employability skills are|skills useful across many jobs|only machine repair skills|school marks only|hobbies']),
+T('Growth mindset and critical thinking','T','A growth mindset means abilities improve with effort. Critical thinking means checking facts and options before deciding.','Learn from mistakes~Define problem, list options, choose, review',['A growth mindset believes that|abilities can improve with effort|talent never changes|mistakes should be hidden|learning stops after ITI'])]),
+ESU('Exploration and goal setting',6,[
+T('Interests, jobs, careers and pathways','T','A job is work for pay; a career is your longer journey of growth. Match interests and abilities with market demand.','Scan the local job market~Pathways: job, apprenticeship, self-employment, further study',['A career differs from a job because it is|a long-term path of growth|one day of work|unpaid always|a single task']),
+T('SMART goals','T','Good goals are Specific, Measurable, Achievable, Relevant and Time-bound.','Write an action plan~Review regularly',['In SMART, T stands for|Time-bound|Technical|Total|Tailored'])]),
+ESU('Essential digital skills',15,[
+T('Computer basics, Word and Excel','T','Know input and output devices, files and folders. Word writes documents and Excel calculates in rows and columns.','Ctrl+C copy, Ctrl+V paste, Ctrl+S save~Excel formulas start with =~=SUM(A1:A5) adds cells',['An Excel formula begins with|=|#|@|&','Which key pair saves a file?|Ctrl + S|Ctrl + C|Alt + F4|Ctrl + V']),
+T('Internet, email and online safety','T','Use search, email and meeting tools politely and safely. Never share OTPs or passwords.','Email: clear subject, greeting, short body~Check links before clicking~Strong, different passwords',['You should share your OTP with|nobody|any caller|a new friend online|an unknown website']),
+T('Meetings, social media, apps and IoT','T','Zoom and Google Meet host online meetings. IoT means everyday devices connected to the internet.','Mute when not speaking~Think before posting',['IoT stands for|Internet of Things|Input of Text|Index of Tools|Internal office Task'])]),
+ESU('Introduction to Artificial Intelligence',8,[
+T('What AI is and how it learns','T','AI lets computers do tasks that need judgement. Machine learning learns patterns from data; deep learning uses layered neural networks.','Narrow AI does specific tasks~General AI does not yet exist as settled technology~Generative AI creates text and images',['Machine learning means systems that|learn patterns from data|run only on steam|never use data|are sewing attachments','AI that creates new text or images is|generative AI|manual AI|analog AI|mechanical AI']),
+T('AI in jobs and responsible use','T','AI can help with design ideas, study and job search, but it can be wrong or biased. Verify answers and protect personal data.','Check facts~Do not copy blindly~Respect privacy',['A responsible way to use AI is to|verify its answers|believe everything|share others private data|submit it without reading'])]),
+ESU('Financial and legal literacy',8,[
+T('Money, banking and digital payments','T','Track income and expenses, save first, and use banks, UPI, wallets and ATMs safely.','Budget = plan for income and spending~You do not need a UPI PIN to receive money',['To receive money by UPI you need to enter your PIN|no|yes, always|yes, twice|only at night','A budget is|a plan of income and spending|a kind of loan|an ATM card|a tax office']),
+T('Loans, insurance and legal rights','T','A loan is repaid with interest; insurance protects against loss. Workers have rights such as minimum wages, and RTI lets citizens ask public offices for information.','Read terms before signing~Keep receipts',['RTI stands for|Right to Information|Rate to Income|Right to Insurance|Return of Tax Invoice'])]),
+ESU('Communication skills',6,[
+T('Types, barriers and active listening','T','Communication is verbal, non-verbal, written or visual. Active listening means full attention and checking you understood.','Barriers: noise, language, emotion, assumptions',['Body language is which type of communication?|Non-verbal|Written|Verbal|Printed']),
+T('Assertiveness, empathy, feedback and conflict','T','Be assertive: clear and respectful, neither passive nor aggressive. Give feedback about the work, not the person.','Use "I" statements~Listen to both sides',['Assertive communication is|clear and respectful|rude and loud|silent agreement|avoiding everyone'])]),
+ESU('Functional English',14,[
+T('Greetings, introductions and WH questions','T','Practise: "Good morning. My name is ___. I study Sewing Technology." WH words: what, where, when, who, why, how.','Where asks about place; when about time',['Which question word asks about a place?|Where|When|Who|Why']),
+T('Telephone, group discussion, reading and writing','T','On calls greet, say your name and purpose, and note messages. In writing, be short and polite.','Take turns in discussion~Read signs and instructions carefully~Write leave letters and emails',['A good way to start a work phone call is to|greet and introduce yourself|shout the request|stay silent|hang up and wait'])]),
+ESU('Responsible and inclusive professional',6,[
+T('Values, diversity and gender equality','T','Respect differences, notice your own bias and follow constitutional values such as equality and fraternity.','Fair treatment for all~Include every team member',['Gender equality at work means|equal respect and opportunity|one gender gets all chances|no rules|separate pay for same work']),
+T('POSH Act','T','The Prevention of Sexual Harassment law of 2013 protects women at the workplace. Workplaces with 10 or more employees need an Internal Committee.','Know how to complain~Respect personal boundaries',['The POSH Act deals with|sexual harassment at workplace|pollution control|income tax|machine safety'])]),
+ESU('Workplace mindset and effectiveness',5,[
+T('Professional behaviour, time and teamwork','T','Be punctual, honest and cooperative. Do urgent and important work first.','Keep promises~Plan the day',['Good time management starts with|setting priorities|doing tasks at random|delaying all work|skipping breaks forever']),
+T('Safety, health and stress','T','Stay safe and healthy with good posture, breaks, sleep and talking about problems.','Report hazards~Ask for help when stressed',['When you see a loose electric wire at work you should|report it at once|ignore it|hang cloth on it|touch it to test'])]),
+ESU('Green skills',10,[
+T('Sustainability and its three pillars','T','Sustainability meets today\'s needs without harming the future. Its pillars are environment, society and economy.','Systems thinking sees how parts connect~Reduce, reuse, recycle',['The three pillars of sustainability are|environment, social and economic|warp, weft and bias|cut, sew and pack|land, water and air only']),
+T('Energy, footprint and green careers','T','Solar and wind are renewable. In sewing, save power and turn cutting waste into bags or patchwork.','Switch off idle machines~Upcycling creates income',['Which is a renewable energy source?|Solar|Coal|Diesel|Petrol','A green practice in tailoring is|reusing fabric offcuts|burning waste cloth|keeping motors on|wasting fabric'])]),
+ESU('Entrepreneurship',18,[
+T('Entrepreneur qualities and opportunities','T','An entrepreneur spots a need and takes a planned risk to meet it, for example a boutique or uniform stitching unit.','Initiative, persistence, creativity~Study customers and rivals',['An entrepreneur is a person who|starts and runs a venture|only works for salary|avoids all risk|never meets customers']),
+T('Business plan, costing and accounts','T','Plan product, customers, cost, price and funds. Selling price = material + labour + overheads + profit.','Record every sale and expense~Pitch the idea clearly',['Selling price equals|total cost plus profit|cost minus profit|material only|profit only']),
+T('Funding, registration and marketing','T','PMEGP and Mudra support small businesses, and Udyam registers MSMEs. The 7 Ps: product, price, place, promotion, people, process, physical evidence.','Sole proprietorship is the simplest form~Good service brings repeat customers',['Udyam registration is for|MSME businesses|driving licences|school admission|passports','Which is one of the 7 Ps of marketing?|Promotion|Pressing|Pleating|Pinking'])]),
+ESU('Ready for apprenticeship and jobs',20,[
+T('Grooming, resume and interview','T','A one-page resume lists contact, education, skills and projects. Be neat, punctual and honest in interviews.','Carry certificates and a portfolio~Prepare a short self introduction',['A resume should be|short, honest and clear|full of false details|without contact information|ten pages long']),
+T('Job portals, NAPS and networking','T','NAPS is the National Apprenticeship Promotion Scheme. Use official portals, networks and industry visits to find work.','Genuine employers do not ask for a joining fee~Platform-based (gig) jobs',['NAPS relates to|apprenticeship|pension|electricity bills|crop insurance'])]),
+];
+const G={};
+const g=(t,d,p,q)=>[t,d,p,q];
+G.u1=[
+g('સંસ્થા અને ટ્રેડનો પરિચય','સીવણ ટેક્નોલોજી એક વર્ષનો ટ્રેડ છે, જેમાં માપ લેવું, ડ્રાફ્ટિંગ, કટિંગ, સિલાઈ, ફિનિશિંગ અને કપડાંની તપાસ શીખવાય છે. પછી તમે દરજી, સેમ્પલિંગ ટેલર કે ડ્રેસ મેકર તરીકે કામ કરી શકો, ગારમેન્ટ ફેક્ટરીમાં જોડાઈ શકો અથવા પોતાની દુકાન શરૂ કરી શકો.','વર્કશોપની ગોઠવણ અને નિયમો જાણો~નોકરીની ભૂમિકા: જનરલ ટેલર, સેમ્પલિંગ ટેલર, ડ્રેસ મેકર~પ્રમાણપત્ર: ઓલ ઇન્ડિયા ટ્રેડ ટેસ્ટ પછી નેશનલ ટ્રેડ સર્ટિફિકેટ (NTC)',['CTS ટ્રેડ ટેસ્ટ પાસ કર્યા પછી કયું પ્રમાણપત્ર મળે છે?|નેશનલ ટ્રેડ સર્ટિફિકેટ (NTC)|નેશનલ એપ્રેન્ટિસશિપ સર્ટિફિકેટ|એન્જિનિયરિંગ ડિપ્લોમા|સ્કૂલ લિવિંગ સર્ટિફિકેટ']),
+g('સલામતીની સાવચેતી અને પ્રાથમિક સારવાર','સીવણ રૂમમાં મોટાભાગની ઇજા સોય, કાતર, ઇસ્ત્રી, ફરતા બેલ્ટ અને વીજળીથી થાય છે. શાંતિથી કામ કરો, જગ્યા સાફ રાખો અને સફાઈ કે રિપેર પહેલાં મશીન બંધ કરો.','આંગળી સોયથી દૂર રાખો; આઈ ગાર્ડ અને ફિંગર ગાર્ડ વાપરો~કાતર આપતી વખતે હાથો સામેની વ્યક્તિ તરફ રાખો~કોઈને કરંટ લાગે તો પહેલાં પાવર બંધ કરો~નાના દાઝવા પર લગભગ 20 મિનિટ ઠંડું વહેતું પાણી રેડો',['કોઈ વ્યક્તિને કરંટ લાગતો હોય ત્યારે પહેલું પગલું શું છે?|પાવર સપ્લાય બંધ કરો|વ્યક્તિને હાથ પકડીને ખેંચો|તેના પર પાણી નાખો|તેને ખાવાનું આપો','ઇસ્ત્રીથી થયેલા નાના દાઝવાની પ્રાથમિક સારવાર|ઠંડા વહેતા પાણી નીચે રાખો|એક કલાક સીધો બરફ લગાવો|કપડાથી ઘસો|ફોલ્લો ફોડી નાખો']),
+g('ટ્રેડના પારિભાષિક શબ્દો','વર્કશોપના સામાન્ય શબ્દો સૂચના ઝડપથી સમજવામાં મદદ કરે છે. સીમ કાપડને જોડે છે, સીમ એલાવન્સ સિલાઈ લાઇન બહારનો માર્જિન છે, ઈઝ (ease) આરામ માટેની વધારાની જગ્યા છે અને SPI એટલે સ્ટિચિસ પર ઇંચ.','નોચ: ટુકડા મેળવવા માટેનો નાનો કાપો કે નિશાન~સેલ્વેજ (કિનારી): કાપડની તૈયાર લંબાઈની ધાર~બેસ્ટિંગ (કાચો ટાંકો): કામચલાઉ સિલાઈ~ટોઇલ (મસ્લિન): ટ્રાયલ ગારમેન્ટ',['SPI એટલે શું?|સ્ટિચિસ પર ઇંચ|સીમ્સ પર આઇટમ|સ્ટિચ પ્રેશર ઇન્ડેક્સ|સોઇંગ પ્રોસેસ ઇન્સ્ટ્રક્શન','પડ પકડી રાખવા માટેના કામચલાઉ ટાંકાને શું કહે છે?|બેસ્ટિંગ (કાચો ટાંકો)|ટોપ સ્ટિચિંગ|હેમિંગ|બાર ટેકિંગ']),
+g('માપવા અને ડ્રાફ્ટિંગનાં સાધનો','ચોક્કસ સાધનોથી ફિટિંગ ચોક્કસ આવે છે. મેઝરિંગ ટેપથી શરીરનાં માપ લેવાય છે; ટેલર સ્ક્વેર, સ્કેલ અને ફ્રેન્ચ કર્વથી કાગળ પર સીધી અને વળાંકવાળી રેખા દોરાય છે.','મેઝરિંગ ટેપ: સામાન્ય રીતે 150 સેમી / 60 ઇંચ~L-સ્ક્વેર: કાટખૂણા~ફ્રેન્ચ કર્વ: આર્મહોલ અને ગળાનો આકાર~હિપ કર્વ: સાઇડ સીમ અને હિપ',['આર્મહોલ અને ગળાનો વળાંક દોરવા કયું સાધન વપરાય છે?|ફ્રેન્ચ કર્વ|L-સ્ક્વેર|મીટર પટ્ટી|સીમ રિપર','દરજીની મેઝરિંગ ટેપની પ્રમાણભૂત લંબાઈ|150 સેમી|50 સેમી|300 સેમી|100 ઇંચ']),
+g('માર્કિંગ અને કટિંગનાં સાધનો','માર્કિંગથી પેટર્ન કાપડ પર ઊતરે છે અને ધારદાર કટિંગ સાધનોથી કિનારી સાફ રહે છે. ફેબ્રિક કાતર ફક્ત કાપડ માટે વાપરો જેથી ધાર રહે.','ટેલર ચોક અને કાર્બન પેપર સાથે ટ્રેસિંગ વ્હીલ~શીયર્સ: કાપડ માટે લાંબાં પાનાં~પિંકિંગ શીયર્સ: ઝિગઝેગ ધારથી રેસા ઓછા નીકળે~થ્રેડ ક્લિપર અને સીમ રિપર',['પિંકિંગ શીયર્સનો ઉપયોગ|ઝિગઝેગ ધાર આપી રેસા નીકળતા ઘટાડવા|ગાજ કાપવા|સોય ધારદાર કરવા|ડાર્ટ માર્ક કરવા','ટ્રેસિંગ વ્હીલનો ઉપયોગ|પેટર્નનાં નિશાન કાપડ પર ઉતારવા|સીમ પ્રેસ કરવા|બોબીન ભરવા|કમર માપવા']),
+g('સીવણ અને ફિનિશિંગનાં સાધનો','નાનાં સાધનો હાથનું રક્ષણ કરે છે અને ફિનિશ સુધારે છે. થિમ્બલ હાથ સોય ધકેલે છે અને પ્રેસિંગ સાધનો દરેક તબક્કે કપડાંને આકાર આપે છે.','થિમ્બલ (અંગૂઠી), પિન કુશન, નીડલ થ્રેડર~કોલરની અણી અને ખૂણા માટે પોઇન્ટ ટર્નર~સ્ટીમ આયર્ન, સ્લીવ બોર્ડ, ટેલર હેમ~એક સીમ પર બીજી સિલાઈ પહેલાં પ્રેસ કરો',['થિમ્બલ શા માટે વપરાય છે?|હાથ સોય ધકેલતી વખતે આંગળી બચાવવા|દોરો કાપવા|બોબીન પકડવા|હેમ માપવા','ટેલર હેમ શેને પ્રેસ કરવા વપરાય છે?|ડાર્ટ જેવા વળાંકવાળા ભાગ|સપાટ ચાદર|ફક્ત ઝિપ|બટન']),
+g('ડ્રેસ ફોર્મ (ડમી) પર માપ','માણસ પર માપ લેતાં પહેલાં ડમી પર અભ્યાસ કરો. કમરે ટેપ બાંધો, પછી ગોળાઈનાં માપ જમીનને સમાંતર અને લંબાઈનાં માપ સીધાં લો.','ગોળાઈ: બસ્ટ/છાતી, કમર, હિપ~લંબાઈ: ખભાથી કમર, પૂરી લંબાઈ, બાંયની લંબાઈ~દરેક માપ તરત ચાર્ટમાં લખો',['ગોળાઈનાં માપ લેતી વખતે ટેપ કેવી રાખવી?|જમીનને સમાંતર|ત્રાંસી|ખૂબ ખેંચીને|ઢીલી લટકતી']),
+g('રેસા અને કાપડ','રેસા કુદરતી (સુતર, લિનન, રેશમ, ઊન), રિજનરેટેડ (વિસ્કોસ) અથવા સિન્થેટિક (પોલિએસ્ટર, નાયલોન, એક્રેલિક) હોય છે. કાપડ મુખ્યત્વે વણેલું, ગૂંથેલું (નિટેડ) કે નોન-વોવન હોય છે.','સુતર અને લિનન: વનસ્પતિ રેસા~રેશમ અને ઊન: પ્રાણીજ પ્રોટીન રેસા~બર્ન ટેસ્ટ: સુતરમાં કાગળ જેવી, ઊન-રેશમમાં વાળ જેવી ગંધ, પોલિએસ્ટર ઓગળી કઠણ મણકો બને~વોવન = તાણા + વાણા; નિટેડ = આંટા અને ખેંચાય',['કયો પ્રાણીજ રેસો છે?|રેશમ|સુતર|શણ|પોલિએસ્ટર','બર્ન ટેસ્ટમાં કયા રેસામાંથી વાળ બળવા જેવી ગંધ આવે?|ઊન|સુતર|નાયલોન|વિસ્કોસ','કયું કાપડ આંટા ભેરવીને બને છે?|નિટેડ|વોવન|નોન-વોવન|ફેલ્ટેડ']),
+g('વણાટ અને વણાટના નમૂના','વણાટ કાપડનો દેખાવ અને મજબૂતી નક્કી કરે છે. કાગળની પટ્ટીઓથી નમૂના બનાવી તાણા-વાણા કેવી રીતે ગૂંથાય છે તે જુઓ.','પ્લેન વણાટ: એક ઉપર, એક નીચે; જેમ કે પોપલિન~ટ્વિલ: ત્રાંસી રેખા; જેમ કે ડેનિમ~સાટિન: લાંબા ફ્લોટ, સુંવાળી ચમક',['ડેનિમ સામાન્ય રીતે કયા વણાટથી બને છે?|ટ્વિલ|પ્લેન|સાટિન|લેનો','કયા વણાટમાં લાંબા ફ્લોટ અને ચમકતી સપાટી હોય છે?|સાટિન|પ્લેન|ટ્વિલ|બાસ્કેટ']),
+g('સોય અને દોરાની પસંદગી','સોય અને દોરો કાપડ પ્રમાણે પસંદ કરો. પાતળા કાપડ માટે પાતળી સોય અને બારીક દોરો; જાડા કાપડ માટે ભારે સોય.','મશીન સોય: 9-11 (65-75) પાતળું, 14 (90) મધ્યમ, 16-18 (100-110) ભારે~ઇન્ડસ્ટ્રિયલ લોક સ્ટિચની નીડલ સિસ્ટમ: DB x 1~નિટ્સ માટે બોલ પોઇન્ટ સોય~દોરાનો રેસો અને રંગ કાપડને અનુરૂપ',['જાડા ડેનિમ માટે કયા નંબરની મશીન સોય યોગ્ય છે?|16 અથવા 18|9|10|11','નિટેડ કાપડ માટે કયો નીડલ પોઇન્ટ સારો?|બોલ પોઇન્ટ|ધારદાર લેધર પોઇન્ટ|વેજ પોઇન્ટ|બુઠ્ઠી ડાર્નિંગ']),
+g('તૂટેલી સોય નીતિ','કપડામાં રહી ગયેલો સોયનો ટુકડો પહેરનારને ઇજા કરી શકે. ફેક્ટરીમાં બધા ટુકડા મળીને નોંધાય પછી જ નવી સોય અપાય છે.','મશીન રોકો અને દરેક ટુકડો ભેગો કરો~ટુકડા સુપરવાઇઝરને આપો~નીડલ રજિસ્ટરમાં નોંધ કરો~ટુકડો ન મળે તો કપડાં અલગ કરી તપાસો',['તૂટેલી સોય નીતિ મુજબ નવી સોય ક્યારે મળે?|બધા તૂટેલા ટુકડા ભેગા કરી નોંધ્યા પછી|શિફ્ટ પૂરી થાય ત્યારે|ઓપરેટર પૈસા ભરે ત્યારે|કપડું પેક થાય ત્યારે']),
+g('ગ્રેન, સેલ્વેજ અને કાપડ સીધું કરવું','લંબાઈનો ગ્રેન (તાણો) સેલ્વેજને સમાંતર હોય છે અને સૌથી ઓછો ખેંચાય. પહોળાઈનો ગ્રેન (વાણો) આડો હોય છે, અને 45 ડિગ્રીનો ટ્રુ બાયસ સૌથી વધુ ખેંચાય. કટિંગ પહેલાં કાપડ ગ્રેન પર સીધું હોવું જોઈએ.','વાણાનો દોરો ખેંચી તેના પર કાપી છેડા સીધા કરો~ત્રાંસાપણું વિકર્ણ દિશામાં ખેંચી સુધારો~ગ્રેન બહાર કાપવાથી કપડું મરડાય છે',['કાપડ સૌથી વધુ કઈ દિશામાં ખેંચાય છે?|ટ્રુ બાયસ|લંબાઈનો ગ્રેન|સેલ્વેજ|પહોળાઈનો ગ્રેન','કાપડની તૈયાર લંબાઈની ધારને શું કહે છે?|સેલ્વેજ|હેમ|બાયસ|પ્લેકેટ']),
+g('સંકોચન અને કાપડની તૈયારી','ઘણાં કાપડ ધોયા પછી સંકોચાય છે. માર્કિંગ અને કટિંગ પહેલાં પલાળી, છાંયે સૂકવી અને પ્રેસ કરો.','માપેલો ચોરસ ધોઈ, સૂકવી ફરી માપો~સુતર સામાન્ય રીતે પોલિએસ્ટર કરતાં વધુ સંકોચાય~લેઆઉટ પહેલાં કરચલી દૂર કરો',['કટિંગ પહેલાં સુતરાઉ કાપડને શા માટે પ્રી-શ્રિંક કરાય છે?|તૈયાર કપડાની સાઇઝ જળવાય તે માટે|રંગ બદલવા|વોટરપ્રૂફ બનાવવા|ખેંચાણ વધારવા']),
+g('માર્કેટ સર્વે અને સ્વોચ ફાઇલ','કાપડની દુકાનોમાં જઈ નાના નમૂના ભેગા કરો અને નામ, રેસો, પહોળાઈ, ભાવ અને ઉપયોગ નોંધો. આ ફાઇલથી કાપડ પસંદ કરવાની સમજ વધે છે.','દરેક સ્વોચ પર લેબલ લગાવો~યોગ્ય કપડું અને સોય નંબર લખો~વર્ષ દરમિયાન ઉમેરતા રહો',['સ્વોચ એટલે|કાપડનો નાનો નમૂનો|સીમનો પ્રકાર|સીવણ મશીનનો ભાગ|માપનો એકમ']),
+g('એકમો અને માપવાની રીત','દરજી સેન્ટિમીટર અને ઇંચ બંને વાપરે છે, તેથી કાળજીથી રૂપાંતર કરો. 1 ઇંચ = 2.54 સેમી, 1 વાર = 36 ઇંચ (0.914 મીટર) અને 1 મીટર આશરે 39.37 ઇંચ.','એક ડ્રાફ્ટમાં એક જ એકમ વાપરો~ટેપ આંખના લેવલથી વાંચો~ખેંચાઈ ગયેલી જૂની ટેપ બદલો',['એક ઇંચ બરાબર|2.54 સેમી|2 સેમી|3.5 સેમી|1.5 સેમી','એક વાર (યાર્ડ) બરાબર|36 ઇંચ|12 ઇંચ|39 ઇંચ|48 ઇંચ']),
+g('બેસવાની સાચી રીત અને ઝડપ નિયંત્રણ','સોયની સામે વચ્ચે બેસો, પીઠ સીધી, પગ ટ્રેડલ પર સપાટ અને હાથ ટેબલને સમાંતર રાખો. કાપડ સીવતા પહેલાં ચાલુ કરવું, રોકવું અને ઝડપ કાબૂમાં રાખવી શીખો.','ખુરશીની ઊંચાઈ ગોઠવો~સારો પ્રકાશ આંખનો થાક ઘટાડે~વિરામમાં આંખને આરામ આપો અને સ્ટ્રેચ કરો',['મશીન ચલાવતી વખતે કેવી રીતે બેસવું?|સોયની સામે વચ્ચે, પીઠ સીધી રાખીને|સોયથી ઘણા ડાબે|સોય પર ઝૂકીને|પગ ટ્રેડલથી દૂર રાખીને']),
+g('લોક સ્ટિચ મશીનના ભાગો','સિંગલ નીડલ લોક સ્ટિચ મશીન ટ્રેડનું મુખ્ય મશીન છે. સોય ઉપરનો દોરો લઈ જાય છે, હૂક તેને બોબીનના દોરા ફરતે પકડે છે અને ફીડ ડોગ કાપડ આગળ ખસેડે છે.','પ્રેસર ફૂટ કાપડ દબાવી રાખે~ટેક-અપ લીવર ટાંકો ખેંચી ટાઇટ કરે~સ્ટિચ રેગ્યુલેટર ટાંકાની લંબાઈ નક્કી કરે~ની-લિફ્ટર ફૂટ ઊંચો કરે',['કાપડને કયો ભાગ આગળ ખસેડે છે?|ફીડ ડોગ|ટેક-અપ લીવર|સ્પૂલ પિન|હેન્ડ વ્હીલ','ટાંકાની લંબાઈ કયા ભાગથી નક્કી થાય છે?|સ્ટિચ રેગ્યુલેટર|ની-લિફ્ટર|બોબીન કેસ|થ્રેડ ગાર્ડ']),
+g('ટાંકો કેવી રીતે બને છે','લોક સ્ટિચ (ટાઇપ 301) માં સોય અને બોબીનના દોરા કાપડની વચ્ચે લોક થાય છે, તેથી બંને બાજુ સરખી દેખાય. ચેઇન સ્ટિચ આંટાથી બને છે અને સહેલાઈથી ખેંચાઈ નીકળે.','સંતુલિત ટેન્શનમાં લોક પડની અંદર છુપાય~ઉપરનું ટેન્શન ઢીલું હોય તો નીચે આંટા પડે~ઓવરલોક (504) ધારને વીંટે છે',['લોક સ્ટિચ કેવી રીતે બને છે?|સોયના દોરા અને બોબીનના દોરાથી|ફક્ત એક દોરાથી|ત્રણ લૂપરથી|હાથ સોયથી','કાપડ નીચે દોરાના આંટા પડવાનું સામાન્ય કારણ|ઉપરનું ટેન્શન ખૂબ ઢીલું|લેમ્પ બંધ છે|ખુરશી નીચી છે|કાપડ પ્રી-શ્રિંક કરેલું છે']),
+g('દોરો પરોવવો અને બોબીન ભરવી','ખોટું થ્રેડિંગ દોરો તૂટવાનું સૌથી સામાન્ય કારણ છે. ગાઇડનો ક્રમ અનુસરો, ટેન્શન ડિસ્કમાં દોરો નાખતી વખતે પ્રેસર ફૂટ ઊંચો રાખો અને બોબીન સરખી ભરો.','સ્પૂલ પિન, ગાઇડ, ટેન્શન ડિસ્ક, ચેક સ્પ્રિંગ, ટેક-અપ લીવર, સોય~બોબીન સાચી દિશામાં ફરે તેમ મૂકો~સીવતા પહેલાં બોબીનનો દોરો ઉપર ખેંચો',['થ્રેડિંગ વખતે પ્રેસર ફૂટ ઊંચો કેમ રખાય છે?|દોરો ટેન્શન ડિસ્ક વચ્ચે બેસે તે માટે|મોટર બંધ થાય તે માટે|સોયને તેલ મળે તે માટે|ફીડ ડોગ ઊંચો થાય તે માટે']),
+g('કાગળ અને કાપડ પર અભ્યાસ','પહેલાં દોરા વિના કાગળ પર, પછી કાપડ પર સીવો. છાપેલી રેખા પર ચાલી હાથ અને પગનો તાલમેલ કેળવો.','સીધી અને ચોરસ રેખા~ઝિગઝેગ અને પિવટ વળાંક~વર્તુળ, અર્ધવર્તુળ અને સ્પાઇરલ~સોય કાપડમાં નીચે રાખી ફેરવો',['તીક્ષ્ણ ખૂણો વાળતી વખતે સોય ક્યાં હોવી જોઈએ?|કાપડની અંદર નીચે|પૂરેપૂરી ઊંચી|કાઢી લીધેલી|દોરા વિનાની']),
+g('મશીનની સંભાળ અને જાળવણી','રોજની સફાઈ અને ઓઇલિંગથી ટાંકા સરખા રહે છે અને નુકસાન અટકે છે. ફીડ ડોગ અને હૂક આસપાસ રૂંછાં ભેગાં થાય છે.','રોજ રૂંછાં સાફ કરો~નિશાનવાળી જગ્યાએ તેલ પૂરો અને ઓઇલ લેવલ તપાસો~ઓઇલિંગ પછી વેસ્ટ કાપડ પર ચલાવો~કામ પછી મશીન ઢાંકો',['મશીનમાં તેલ પૂર્યા પછી પહેલાં શું કરવું?|વેસ્ટ કાપડ પર સિલાઈ કરવી|ગ્રાહકનું કપડું સીવવું|મશીન ગરમ કરવું|બેલ્ટ કાઢવો']),
+g('ખામી શોધી નિવારણ (ટ્રબલ-શૂટિંગ)','પહેલાં સાદાં કારણો તપાસો: સોય, થ્રેડિંગ અને ટેન્શન. પછી ઇન્સ્ટ્રક્ટર સાથે ટાઇમિંગ તપાસો.','ટાંકા છૂટવા: વાંકી, બુઠ્ઠી કે ખોટી બેસાડેલી સોય~દોરો તૂટવો: વધુ ટેન્શન, ખોટું થ્રેડિંગ, ખાંચો~સોય તૂટવી: કાપડ ખેંચવું કે ખોટી સાઇઝ~પકરિંગ: વધુ ટેન્શન કે અયોગ્ય ટાંકા લંબાઈ',['ટાંકા છૂટવાનું સૌથી સામાન્ય કારણ|વાંકી કે ખોટી રીતે બેસાડેલી સોય|લાંબી મેઝરિંગ ટેપ|વધુ પડતો પ્રકાશ|સાફ બોબીન કેસ','સીવતી વખતે કાપડ જોરથી ખેંચવાથી શું થાય?|સોય તૂટે|સારું ફિનિશ આવે|તેલ બચે|દોરો ટૂંકો થાય']),
+g('ઇન્ડસ્ટ્રિયલ સીવણ મશીનના પ્રકાર','દરેક ખાસ મશીન એક કામ ઝડપથી અને સારી રીતે કરે છે. ફેક્ટરીમાં તે કામના ક્રમ મુજબ ગોઠવાય છે.','સિંગલ નીડલ લોક સ્ટિચ: સામાન્ય સીમ~ડબલ નીડલ: બે સમાંતર સિલાઈ~બાર ટેક: તાણવાળા ભાગ મજબૂત કરવા~ફીડ-ઓફ-ધ-આર્મ: જીન્સ અને શર્ટની ફેલ્ડ સીમ~ગાજ અને બટન ટાંકવાનાં મશીન',['ખિસ્સાના ખૂણા જેવા તાણવાળા ભાગ કયું મશીન મજબૂત કરે છે?|બાર ટેક મશીન|ઓવરલોક મશીન|બટન ટાંકવાનું મશીન|સ્ટીમ પ્રેસ','જીન્સના પગની ફેલ્ડ સીમ માટે કયું મશીન વપરાય છે?|ફીડ-ઓફ-ધ-આર્મ ડબલ નીડલ|ગાજ મશીન|બાર ટેક મશીન|ભરતકામની ફ્રેમ']),
+g('ઓવરલોક મશીન','ઓવરલોક મશીન એક જ વારમાં ધાર કાપે છે અને દોરાથી ઢાંકે છે. 3-થ્રેડ પ્રકારમાં એક સોય અને બે લૂપર હોય છે.','લોઅર લૂપર, અપર લૂપર અને સોય ક્રમમાં પરોવો~એક વખતે એક દોરાનું ટેન્શન ગોઠવો~છરીવાળો ભાગ વારંવાર સાફ કરો',['3-થ્રેડ ઓવરલોકમાં શું વપરાય છે?|એક સોય અને બે લૂપર|ત્રણ સોય|બે બોબીન|એક બોબીન અને એક હૂક','ઓવરલોક મશીનની છરી|કાપડની ધાર કાપે છે|બોબીન ભરે છે|સીમ પ્રેસ કરે છે|નોચ માર્ક કરે છે']),
+g('ગારમેન્ટનું પ્રાથમિક વિશ્લેષણ','કપડું બનાવતાં પહેલાં તૈયાર કપડાનો અભ્યાસ કરો. તેના ભાગ, સીમ, ટાંકા, ફાસ્ટનર અને કાપડની નોંધ કરો.','ભાગ ગણો~સીમ અને હેમના પ્રકાર ઓળખો~માપ નોંધો~સિલાઈનો ક્રમ નક્કી કરો',['ગારમેન્ટ વિશ્લેષણ મુખ્યત્વે શેમાં મદદ કરે છે?|ભાગો અને કામનો ક્રમ નક્કી કરવામાં|કાપડ રંગવામાં|મોટર રિપેર કરવામાં|લેબલ છાપવામાં']),
+g('માર્કેટિંગ રિસર્ચનાં પગલાં','માર્કેટ સર્વે ઉપયોગી બને તે માટે એક સાદી સંશોધન પ્રક્રિયા અનુસરે છે.','સમસ્યા અને સંશોધનનો હેતુ નક્કી કરો~સંશોધનનું આયોજન: શું, ક્યાં, કોને, કેવી રીતે~જરૂરી માહિતી એકત્ર કરો~યોજના અમલમાં મૂકો, પરિણામ તપાસો અને અહેવાલ આપો',['માર્કેટિંગ રિસર્ચનું પહેલું પગલું|સમસ્યા અને હેતુ નક્કી કરવો|અહેવાલ લખવો|કાપડ ખરીદવું|ભાવ નક્કી કરવો']),
+g('મશીનની સોય','મશીન સોયમાં બટ, શેન્ક, શોલ્ડર, બ્લેડ, લાંબો ખાંચો, ટૂંકો ખાંચો, સ્કાર્ફ, આંખ અને પોઇન્ટ હોય છે. દરેક ભાગ દોરો તોડ્યા વિના ટાંકો બનાવવામાં મદદ કરે છે.','લાંબો ખાંચો દોરાને નીચે લઈ જાય~સ્કાર્ફથી હૂક સોયની નજીકથી પસાર થાય~શેન્ક નીડલ બારમાં પકડાય~વાંકી કે બુઠ્ઠી સોય બદલો',['મશીન સોયનો કયો ભાગ નીડલ બારમાં પકડાય છે?|શેન્ક|આંખ|પોઇન્ટ|સ્કાર્ફ']),
+g('સીવણ દોરો','દોરો સુતર, પોલિએસ્ટર, કોર-સ્પન, રેશમ કે નાયલોનનો હોય. કાપડ, મજબૂતી, શેડ અને ઉપયોગ મુજબ પસંદ કરો.','ટિકિટ નંબર: મોટો નંબર એટલે સામાન્ય રીતે બારીક દોરો~S અને Z વળની દિશા બતાવે~કોર-સ્પન: પોલિએસ્ટર કોર પર સુતર કે પોલિએસ્ટરનું આવરણ',['પોલિએસ્ટર કોરવાળો મજબૂત સર્વોપયોગી દોરો કયો?|કોર-સ્પન દોરો|ડાર્નિંગ ઊન|શણની દોરી|બેસ્ટિંગ સુતર']),
+g('ઓવરલોક ટ્રબલ-શૂટિંગ','રિપેર માટે બોલાવતાં પહેલાં થ્રેડિંગ, સોય, ટેન્શન અને છરી તપાસો.','ધાર પર ઢીલા આંટા: લૂપર ટેન્શન ગોઠવો~ટાંકા છૂટે: નવી સોય અને સાચું થ્રેડિંગ~ખરબચડી ધાર: બુઠ્ઠી કે ખોટી ગોઠવેલી છરી~દોરો તૂટે: થ્રેડિંગ ક્રમ ફરી અનુસરો',['ઓવરલોકમાં ખરબચડી ધાર સામાન્ય રીતે શું બતાવે છે?|બુઠ્ઠી કે ખોટી ગોઠવેલી છરી|નવી સોય|સારું ટેન્શન|સાફ મશીન']),
+];
+G.u2=[
+g('સીમનું વર્ગીકરણ અને ગુણધર્મો','સીમ બે કે વધુ પડને જોડે છે. મુખ્ય વર્ગ: સુપરઇમ્પોઝ્ડ, લેપ્ડ, બાઉન્ડ, ફ્લેટ અને એજ-ફિનિશ્ડ. સારી સીમ મજબૂત, સુંવાળી, સુઘડ અને કાપડને અનુરૂપ હોય છે.','સુપરઇમ્પોઝ્ડ: પડ એક પર એક, જેમ કે પ્લેન સીમ~લેપ્ડ: ધાર એકબીજા પર ચઢે, જેમ કે ફેલ્ડ સીમ~બાઉન્ડ: ધાર પટ્ટીથી વીંટેલી~ફ્લેટ: ધાર સામસામે અડે',['પ્લેન સીમ કયા વર્ગમાં આવે?|સુપરઇમ્પોઝ્ડ|બાઉન્ડ|ફ્લેટ|ઓર્નામેન્ટલ','લેપ્ડ સીમમાં કાપડની ધાર|એકબીજા પર ચઢે છે|ફક્ત અડે છે|પટ્ટીથી વીંટાય છે|છૂટી રહે છે']),
+g('પ્લેન સીમ અને સીમ ફિનિશ','પ્લેન સીમ સીધી બાજુઓ સામસામે રાખી સીવાય છે અને પછી ખોલીને પ્રેસ થાય છે. રેસા ન નીકળે તે માટે કાચી ધારને ફિનિશ કરવી પડે.','સીધી અને વળાંકવાળી પ્લેન સીમ~અંદરના વળાંકમાં ક્લિપ, બહારના વળાંકમાં નોચ~ફિનિશ: પિંક, ઓવરલોક, વાળીને સીવવું, બાઇન્ડ',['પ્લેન સીમ સીવતા પહેલાં કાપડ સામાન્ય રીતે કેવી રીતે મુકાય છે?|સીધી બાજુઓ સામસામે|ઊંધી બાજુઓ સામસામે|ફક્ત એક પડ|ધાર અલગ રાખીને','વળાંકવાળી સીમમાં ક્લિપ કે નોચ કરવાથી|સીમ સપાટ બેસે છે|જાડી થાય છે|કાયમી ખેંચાય છે|રંગ બદલાય છે']),
+g('સેલ્ફ-એન્ક્લોઝ્ડ સીમ','આ સીમ કાચી ધાર અંદર છુપાવે છે, તેથી પારદર્શક કાપડ અને વારંવાર ધોવાતાં કપડાં માટે યોગ્ય છે.','ફ્રેન્ચ સીમ: બે વાર સિલાઈ, પાતળા કાપડ માટે~ફ્લેટ ફેલ્ડ: ખૂબ મજબૂત, શર્ટ અને જીન્સ~મોક ફ્રેન્ચ: ફ્રેન્ચ સીમ જેવી દેખાય',['ઓર્ગન્ડી જેવા પારદર્શક કાપડ માટે કઈ સીમ શ્રેષ્ઠ?|ફ્રેન્ચ સીમ|લેપ્ડ ઝિપ સીમ|પિંક કરેલી પ્લેન સીમ|બટેડ સીમ','જીન્સ અને સ્પોર્ટ્સવેરમાં ઘણી વાર કઈ સીમ વપરાય છે?|ફ્લેટ ફેલ્ડ સીમ|ફ્રેન્ચ સીમ|સ્લોટ સીમ|હાથની ઓવરકાસ્ટ સીમ']),
+g('ટોપ સ્ટિચ, કોર્ડેડ અને સુશોભન સીમ','સીમ શણગાર પણ કરી શકે. ટોપ સ્ટિચિંગ સીધી બાજુ દેખાય છે, અને સીમમાં કોર્ડ કે પાઇપિંગ ઊપસેલી રેખા આપે છે.','સરખી ટોપ સ્ટિચ માટે ગાઇડ ફૂટ~કોર્ડિંગ ફૂટ કોર્ડને નજીક પકડે~ડિઝાઇન રેખા તરીકે લેપ્ડ અને સ્લોટ સીમ',['સીમમાં ઊપસેલી સુશોભન રેખા શું નાખવાથી બને છે?|કોર્ડ કે પાઇપિંગ|વધારાનાં બટન|ટેલર ચોક|કાર્બન પેપર']),
+g('પ્રેસર ફૂટ અને સીવણ સહાયકો','એટેચમેન્ટ સમય બચાવે છે અને એકસરખું પરિણામ આપે છે. કામ પ્રમાણે ફૂટ બદલો.','ઝિપર અને કોર્ડિંગ ફૂટ~હેમર ફૂટ સાંકડી હેમ વાળે~ગાઇડથી સીમની પહોળાઈ સ્થિર રહે~ફોલ્ડર બાઇન્ડિંગ આપોઆપ વાળે',['સાંકડી રોલ્ડ હેમ કયો ફૂટ વાળે છે?|હેમર ફૂટ|ઝિપર ફૂટ|વોકિંગ ફૂટ|બટનહોલ ફૂટ','ફોલ્ડર એટેચમેન્ટ મુખ્યત્વે શા માટે વપરાય છે?|બાઇન્ડિંગ વાળીને લગાવવા|હૂકમાં તેલ પૂરવા|બોબીન ભરવા|કાપડ માપવા']),
+g('ડાર્ટ','ડાર્ટ એ સીવેલી ફાચર છે, જે સપાટ કાપડને બસ્ટ, કમર, ખભા કે કોણીનો આકાર આપે છે. તે અણી તરફ ઘટતી ઘટતી શૂન્ય થાય છે.','પહોળા છેડેથી અણી તરફ સીવો~અણી પર બેકસ્ટિચ ન કરો; દોરા ગાંઠો~બસ્ટ ડાર્ટ નીચે, ઊભી ડાર્ટ વચ્ચે તરફ પ્રેસ કરો',['ડાર્ટ કેવી રીતે સીવવી જોઈએ?|પહોળા છેડેથી અણી તરફ|ફક્ત અણીથી બહારની તરફ|વચ્ચેથી આડી|ઝિગઝેગ લાઇનમાં','ડાર્ટનો ઉપયોગ|કાપડને શરીરના વળાંક મુજબ આકાર આપવા|ખુલ્લો ભાગ બંધ કરવા|હેમ ફિનિશ કરવા|કાણાં રિપેર કરવા']),
+g('પ્લીટ','પ્લીટ એ માપીને વાળેલી ગડી છે, જે ઘેર અને હલનચલન આપે છે. સીવતા પહેલાં પિન, બેસ્ટ અને પ્રેસ કરાય છે.','નાઇફ પ્લીટ: બધી એક દિશામાં~બોક્સ પ્લીટ: બે ગડી વિરુદ્ધ દિશામાં~ઇન્વર્ટેડ પ્લીટ: બે ગડી સામસામે',['જેમાં બે ગડી સામસામે હોય તે પ્લીટ|ઇન્વર્ટેડ પ્લીટ|નાઇફ પ્લીટ|બોક્સ પ્લીટ|એકોર્ડિયન પ્લીટ','નાઇફ પ્લીટ|બધી એક જ દિશામાં હોય છે|સામસામે હોય છે|ગડી વિનાની હોય છે|કાપીને ખોલેલી હોય છે']),
+g('ટક','ટક એ લંબાઈ પર સીવેલી ગડી છે, જે શણગાર કે ઘેર નિયંત્રણ માટે વપરાય છે. અંતર કાળજીથી માર્ક કરો.','પિન ટક: ખૂબ સાંકડી~સ્પેસ્ડ અને બ્લાઇન્ડ ટક~ક્રોસ ટકથી ચોરસ બને',['ખૂબ સાંકડી સીવેલી ગડીને શું કહે છે?|પિન ટક|બોક્સ પ્લીટ|ફ્લેર|ગોડેટ']),
+g('ગેધર, શરિંગ, ફ્લેર અને ફ્રિલ','ગેધરથી કાપડમાં નરમ ઘેર (ચૂન) બને છે. શરિંગ એટલે ગેધરની અનેક હરોળ, ફ્લેર કટિંગથી આવે છે, અને ફ્રિલ કે રફલ ચૂન પાડેલી પટ્ટી છે.','ઢીલા ટાંકાની બે લાંબી હરોળ સીવી બોબીન દોરા ખેંચો~ઇલાસ્ટિક દોરાથી ઇલાસ્ટિક શરિંગ~ફ્રિલ તૈયાર લંબાઈથી 1.5 થી 3 ગણી કાપો',['ગેધરની અનેક સમાંતર હરોળને શું કહે છે?|શરિંગ|ટકિંગ|બાઇન્ડિંગ|ડાર્ટિંગ','મશીનથી ગેધર કરવા ટાંકાની લંબાઈ કેવી રાખવી?|લાંબી|ખૂબ ટૂંકી|શૂન્ય|રિવર્સ']),
+g('હાથ સોય અને દોરા','હાથ સોયના નંબર ઊલટા ચાલે છે: મોટો નંબર એટલે બારીક સોય. કામ પ્રમાણે પ્રકાર પસંદ કરો.','શાર્પ્સ: સામાન્ય સિલાઈ~બિટ્વીન્સ: ટૂંકી, બારીક કામ~મિલિનર્સ: લાંબી, કાચા ટાંકા માટે~ક્રૂઅલ: ભરતકામ માટે લાંબી આંખ~ડાર્નિંગ સોય: લાંબી અને મોટી આંખ',['કયા નંબરની હાથ સોય સૌથી બારીક છે?|નં. 10|નં. 3|નં. 5|નં. 1','ભરતકામ માટે લાંબી આંખવાળી સોય|ક્રૂઅલ|બિટ્વીન|શાર્પ્સ|બોલ પોઇન્ટ']),
+g('હાથના ટાંકા','હાથના ટાંકા કામચલાઉ, જોડનારા, ફિનિશિંગ કે સુશોભન માટે હોય છે. સ્ટિચ લેબમાં તેની આકૃતિ જુઓ.','કામચલાઉ: ઈવન અને અનઈવન બેસ્ટિંગ~જોડવા માટે રનિંગ અને બેક સ્ટિચ~હેમ માટે હેમિંગ અને સ્લિપ સ્ટિચ~ધાર અને ડિઝાઇન માટે બ્લેન્કેટ, હેરિંગબોન, ચેઇન',['જોડવા માટે સૌથી મજબૂત હાથનો ટાંકો કયો?|બેક સ્ટિચ|રનિંગ સ્ટિચ|બેસ્ટિંગ|સ્લિપ સ્ટિચ','હેમ પર લગભગ અદૃશ્ય રહેતો ટાંકો|સ્લિપ સ્ટિચ|ચેઇન સ્ટિચ|બ્લેન્કેટ સ્ટિચ|સીધી બાજુ હેરિંગબોન']),
+g('હેમ','હેમ નીચેની ધારને ફિનિશ કરે છે અને વજન આપે છે. તેની પહોળાઈ કાપડ અને ધારના આકાર પર આધારિત છે.','ફેસ્ડ, એજ સ્ટિચ, ડબલ સ્ટિચ, બેન્ડ~વળાંક માટે ઈઝ્ડ હેમ~સુઘડ ચોરસ ખૂણા માટે માઇટર્ડ હેમ~ઘેરદાર ધાર માટે સાંકડી હેમ',['માઇટર્ડ હેમ ક્યાં વપરાય છે?|ખૂણા પર|ફક્ત ગળા પર|આર્મહોલ પર|ગાજ પર','વળાંકવાળી હેમમાં વધારાનો ઘેર કેવી રીતે સમાવાય?|ઈઝિંગથી|ઇલાસ્ટિક શરિંગથી|બટન લગાવીને|ખેંચીને']),
+g('ખૂણા બનાવવા','સુઘડ ખૂણા માટે વધારાનું કાપડ દૂર કરી તીક્ષ્ણ વળાંક આપવો પડે. ઊલટાવતા પહેલાં ત્રાંસું ટ્રિમ કરો.','સેલ્ફ-ટર્ન્ડ ખૂણો~વધારાની પટ્ટીવાળો ખૂણો~માઇટર્ડ ખૂણો~પોઇન્ટ ટર્નર હળવેથી વાપરો',['સીવેલો ખૂણો ઊલટાવતાં પહેલાં શું કરવું?|સીમ એલાવન્સ ત્રાંસું કાપવું|વધુ પડ ઉમેરવાં|ટાંકા કાપવા|જાડો જ રહેવા દેવો']),
+g('કેસિંગ અને નાડી','કેસિંગ એ ઇલાસ્ટિક કે નાડી રાખવાની નળી (નેફો) છે, જે કમર અને બાંય પર હોય છે.','અંદર લગાવેલું કે બહાર લગાવેલું~હેડિંગ: કેસિંગ ઉપરની ફ્રિલ~પહોળાઈ = ઇલાસ્ટિકની પહોળાઈ + થોડી ઈઝ~સેફ્ટી પિનથી પરોવો',['કેસિંગમાં શું રખાય છે?|ઇલાસ્ટિક કે નાડી|બટન|ફક્ત ઝિપ|શોલ્ડર પેડ']),
+g('ફેસિંગ અને બાઇન્ડિંગ','ફેસિંગ કાચી ધારને એક બાજુ વાળી ફિનિશ કરે છે, જ્યારે બાઇન્ડિંગ ધારને વીંટે છે અને બંને બાજુ દેખાય છે. વળાંક માટે બાયસ પટ્ટી જોઈએ.','બાયસ ફેસિંગ, શેપ્ડ ફેસિંગ, કોમ્બિનેશન ફેસિંગ~આઉટસાઇડ ફેસિંગ અને સેલ્ફ ફેસિંગ~ફેસિંગ અંદર રહે તે માટે અંડર-સ્ટિચ~પાઇપિંગ પાતળી ઊપસેલી ધાર આપે',['વળાંકવાળી ધારની બાઇન્ડિંગ પટ્ટી કેવી કપાય છે?|બાયસ પર|લંબાઈના ગ્રેન પર|સેલ્વેજ પર|પહોળાઈના ગ્રેન પર','ધારને વીંટી બંને બાજુ દેખાતું ફિનિશ|બાઇન્ડિંગ|ફેસિંગ|ડાર્ટિંગ|હેમિંગ ટાંકો']),
+g('ગળાની ડિઝાઇન (નેકલાઇન)','ગળાનો આકાર આખો દેખાવ બદલે છે. ખેંચાય નહીં તે માટે પહેલાં સ્ટે-સ્ટિચ કરો.','ગોળ, U, V, ચોરસ~બોટ અને સ્વીટહાર્ટ~ફેસિંગ કે બાઇન્ડિંગથી ફિનિશ~ઊલટાવતાં પહેલાં વળાંકમાં ક્લિપ',['ગળા પર સ્ટે સ્ટિચિંગ શા માટે કરાય છે?|ખેંચાતું અટકાવવા|શણગારવા|બટન લગાવવા|ટૂંકું કરવા','ખભાથી ખભા સુધી પહોળું ગળું|બોટ નેક|V નેક|સ્વીટહાર્ટ|કીહોલ']),
+g('પ્લેકેટ','પ્લેકેટ એ કપડું પહેરવા માટેનો ફિનિશ કરેલો ખુલ્લો ભાગ (પટ્ટી) છે. તેના પર ફાસ્ટનર લગાવાય છે.','ફેસ્ડ અને કન્ટિન્યુઅસ બાઉન્ડ પ્લેકેટ~વન-પીસ અને ટુ-પીસ, પ્લીટ સાથે કે વિના~બાંય, શર્ટના આગળના ભાગ અને બાળકોનાં કપડાંમાં સામાન્ય',['પ્લેકેટ એટલે|કપડાનો ફિનિશ કરેલો ખુલ્લો ભાગ|ડાર્ટનો પ્રકાર|પ્રેસિંગ સાધન|નીચેની હેમ']),
+g('ઝિપર પ્લેકેટ','ઝિપના દાંતા નજીક સીવવા ઝિપર ફૂટ વાપરો. ઝિપનો પ્રકાર કપડા પર આધારિત છે.','લેપ્ડ: એક પડ ઝિપ ઢાંકે~ફ્લાય ફ્રન્ટ: પેન્ટ અને જીન્સ~ઓપન એન્ડ: જેકેટ~ઇન્વિઝિબલ: સ્કર્ટ અને ડ્રેસ~વિઝિબલ: ડિઝાઇન તરીકે',['કઈ ઝિપ બંને બાજુથી પૂરી છૂટી પડે છે?|ઓપન એન્ડ ઝિપ|ઇન્વિઝિબલ ઝિપ|ક્લોઝ્ડ એન્ડ ઝિપ|લેપ્ડ ઝિપ','પેન્ટના આગળના ભાગમાં સામાન્ય રીતે કઈ ઝિપ વપરાય છે?|ફ્લાય ફ્રન્ટ ઝિપર|ઓપન એન્ડ ઝિપ|નાડીનું ફેસિંગ|બોટ પ્લેકેટ']),
+g('ખિસ્સાં','ખિસ્સાં ઉપયોગી અને સુશોભન બંને છે. જોડી સરખી રહે તે માટે બંને બાજુ સ્થાન માર્ક કરો.','પેચ: ઉપર સીવેલું~ઇન-સીમ: સાઇડ સીમમાં છુપાયેલું~કટ કે સ્લેશ: વેલ્ટ, બાઉન્ડ અને ફ્લેપ પ્રકાર~ખૂણા પર બાર ટેક',['કપડાની બહારની બાજુ સીવેલું ખિસ્સું|પેચ પોકેટ|ઇન-સીમ પોકેટ|વેલ્ટ પોકેટ|છુપાયેલું પોકેટ','ઇન-સીમ પોકેટ ક્યાં બેસાડાય છે?|સીમ લાઇનની અંદર|આગળના ભાગની ઉપર|કાપો પાડીને|કોલર પર']),
+g('કોલર','કોલર ચહેરાને શોભા આપે છે. મુખ્ય ભાગ: અપર કોલર, અંડર કોલર, ઇન્ટરલાઇનિંગ અને ક્યારેક સ્ટેન્ડ. અંડર કોલર થોડો નાનો કાપો જેથી સીમ નીચે વળે.','ફ્લેટ: પીટર પેન, સેઇલર~સ્ટેન્ડ: મેન્ડરિન (ચાઇનીઝ)~સ્ટેન્ડવાળો શર્ટ કોલર~શૉલ અને રોલ કોલર',['પીટર પેન કોલર કયા પ્રકારનો છે?|ફ્લેટ કોલર|સ્ટેન્ડ કોલર|શૉલ કોલર|રેગલાન','મેન્ડરિન કોલર કયા પ્રકારનો છે?|સ્ટેન્ડ કોલર|ફ્લેટ કોલર|સેઇલર કોલર|કાઉલ']),
+g('બાંય અને કફ','બાંય સેટ-ઇન હોય અથવા બોડીસ સાથે જ કાપેલી હોય. બાંયના ઉપરના ભાગને આર્મહોલમાં હળવેથી સમાવો. કફ બાંયનો છેડો ફિનિશ કરે છે.','સેટ-ઇન, પફ, બેલ, કેપ~રેગલાન: સીમ ગળાથી બગલ સુધી~કિમોનો/મેગ્યાર: બોડીસ સાથે એક જ કાપેલી~લંબાઈ: કેપ, ટૂંકી, કોણી, થ્રી-ક્વાર્ટર, પૂરી',['જે બાંયની સીમ ગળાથી બગલ સુધી જાય છે|રેગલાન|પફ|સેટ-ઇન|કેપ','બોડીસ સાથે એક જ ટુકડામાં કાપેલી બાંય|કિમોનો સ્લીવ|સેટ-ઇન સ્લીવ|પફ સ્લીવ|કફવાળી બિશપ સ્લીવ']),
+g('ફ્રિલ: સીધી અને ગોળ (સર્ક્યુલર)','સીધી ફ્રિલ એક ધારે ચૂન પાડેલી પટ્ટી છે. સર્ક્યુલર ફ્રિલ ગોળ કપાય છે, તેથી ચૂન વિના ઘેર આવે છે.','સીધી: લંબાઈ, આડી કે બાયસ પર કાપી ચૂન પાડો~સર્ક્યુલર: અંદરનો વળાંક જોડાય, બહારનો લહેરાય~ગળા, હેમ, બાંય અને બાળકોનાં કપડાંમાં વપરાય',['ચૂન વિના ઘેર આપતી ફ્રિલ કઈ?|સર્ક્યુલર ફ્રિલ|સીધી ચૂનવાળી ફ્રિલ|બોક્સ પ્લીટ|પિન ટક']),
+];
+G.u3=[
+g('ટ્રિમિંગ્સ અને તેના ઉપયોગ','ટ્રિમિંગ્સ કામ કે શણગાર માટે ઉમેરાતી વસ્તુઓ છે, જેમ કે બટન, હૂક, લેસ, ટેપ, ઇલાસ્ટિક, લેબલ અને ઝિપ.','રંગ, વજન અને ધોવાની રીત મેળવો~મોટા પાયે વાપરતાં પહેલાં ચકાસો~ખર્ચમાં ગણો',['આમાંથી કઈ ટ્રિમિંગ છે?|લેસ|ફીડ ડોગ|ટ્રેસિંગ વ્હીલ|પ્રેસિંગ ટેબલ']),
+g('બટન, હૂક, આઈ અને પ્રેસ બટન','દરેક ફાસ્ટનર જુદા તાણ માટે યોગ્ય છે. પૂરતાં પડમાંથી ટાંકો અને દોરો લોક કરો.','જાડા કાપડ પર થ્રેડ શેન્ક બનાવો~હૂક અને આઈ: કમરપટ્ટો અને બ્લાઉઝ~પ્રેસ બટન: ઓછા તાણવાળા ભાગ~પ્રેસ બટનનો બોલવાળો ભાગ ઉપર ચઢતી પટ્ટી પર',['બટન નીચે થ્રેડ શેન્ક શા માટે જોઈએ?|ઉપરના કાપડના પડ માટે જગ્યા રાખવા|મજબૂતી ઘટાડવા|ઝિપ છુપાવવા|દોરો ટૂંકો કરવા','સાડી બ્લાઉઝમાં સામાન્ય રીતે શું વપરાય છે?|હૂક અને આઈ|ઓપન એન્ડ ઝિપ|રિવેટ|નાડી']),
+g('હાથથી ગાજ બનાવવા','ગાજની લંબાઈ = બટનનો વ્યાસ + જાડાઈ. ગાઇડ સિલાઈ કરો, કાપો, પછી ગીચ ગાજ ટાંકા લો.','તાણવાળા ફિટેડ ભાગ પર આડા~ઘણાં બટનવાળી પટ્ટી પર ઊભા~છેડા મજબૂત બાર કરો',['ગાજની લંબાઈ આશરે કેટલી?|બટનનો વ્યાસ + જાડાઈ|બટનના વ્યાસથી અડધી|પ્લેકેટની પહોળાઈથી બમણી|સીમ એલાવન્સ જેટલી','કપડાના ખુલ્લા ભાગમાં ગાજ કઈ બાજુ હોય?|ઉપર ચઢતી પટ્ટી પર|નીચેની પટ્ટી પર|હેમ પર|પાછળની સીમ પર']),
+];
+G.u4=[
+g('ડાર્નિંગ (રફૂ)','ડાર્નિંગમાં ઘસાયેલા ભાગ કે નાના કાણાને દોરા ઉપર-નીચે વણીને ફરી બનાવાય છે.','કાપડને મળતો દોરો~સારા કાપડ સુધી લંબાવો~ખૂબ ન ખેંચો~ડાર્નિંગ સોય વાપરો',['ડાર્નિંગ કાણાને કેવી રીતે રિપેર કરે છે?|તેના પર દોરા વણીને|ઉપર બટન ટાંકીને|મોટું કાપીને|ફક્ત ગુંદરથી']),
+g('પેચિંગ (થીંગડું)','પેચિંગમાં મોટા ફાટેલા ભાગને બીજા કાપડના ટુકડાથી ઢંકાય છે.','પેચ એ જ ગ્રેન પર કાપો~પ્રિન્ટ અને સંકોચન મેળવો~હેમ કરેલો કે મશીનથી સીવેલો પેચ',['મોટા ફાટવા માટે કઈ રીત વધુ સારી?|પેચિંગ|પિંકિંગ|બેસ્ટિંગ|શરિંગ','પેચ કેવી રીતે કાપવો જોઈએ?|કપડાના ગ્રેન પ્રમાણે|હંમેશાં બાયસ પર|મેળવ્યા વિના કોઈ પણ વેસ્ટમાંથી|કાણાથી નાનો']),
+];
+G.u5=[
+g('લેડીઝ સૂટનાં માપ અને ડ્રાફ્ટ','સૂટમાં કમીઝ, સલવાર કે ચૂડીદાર અને સામાન્ય રીતે દુપટ્ટો હોય છે. કમીઝ બસ્ટ, કમર, હિપ, લંબાઈ, ખભા, આર્મહોલ અને બાંયનાં માપથી ડ્રાફ્ટ કરો.','આગળ-પાછળનો ભાગ ગડી પર ડ્રાફ્ટ કરો~શરીરનાં માપમાં ઈઝ ઉમેરો~સામાન્ય બ્લોકમાં ગોળાઈનો ચોથો ભાગ લેવાય~કટિંગ પહેલાં સીમ અને હેમ એલાવન્સ ઉમેરો',['ગડી પર ડ્રાફ્ટ કરેલા ફ્રન્ટ બ્લોકમાં બસ્ટની પહોળાઈ સામાન્ય રીતે|બસ્ટનો ચોથો ભાગ + ઈઝ|પૂરું બસ્ટ|બસ્ટથી બમણી|ફક્ત અડધી કમર','આરામ માટે શરીરના માપમાં ઉમેરાતી વધારાની જગ્યા|ઈઝ|નોચ|સેલ્વેજ|નેપ']),
+g('પેટર્ન વિકાસ','બેઝિક બ્લોકમાંથી સ્ટાઇલ ફેરફાર કરો: ગળું, બાંય, સાઇડ સ્લિટ અને લંબાઈ. પછી એલાવન્સ અને નિશાન ઉમેરો.','બ્લોક બદલશો નહીં; તેની નકલ ઉતારો~ગ્રેન લાઇન, નોચ, કટ સંખ્યા લખો~જોડાતી સીમ સરખી છે કે તપાસો',['બેઝિક બ્લોક (સ્લોપર) એટલે|સ્ટાઇલ વિગતો વિનાનો મૂળ ફિટવાળો પેટર્ન|તૈયાર કપડું|ફક્ત બટન માટે વપરાતી વસ્તુ|બદલી ન શકાય તેવો પેટર્ન']),
+g('લેડીઝ સૂટની સિલાઈ','ક્રમમાં કામ કરો: ટુકડા તૈયાર કરો, પછી ડાર્ટ, ગળું, ખભા, બાંય, સાઇડ સીમ અને હેમ. દરેક પગલે પ્રેસ કરો.','ગળું સપાટ હોય ત્યારે ફિનિશ કરવું સહેલું~સાઇડ સ્લિટનો ઉપરનો ભાગ મજબૂત કરો~સલવારનો બેલ્ટ, પેનલ અને પોંચો સીવો',['કમીઝમાં સામાન્ય રીતે પહેલાં શું થાય છે?|ડાર્ટ|સાઇડ સીમની હેમ|છેલ્લી ગડી|પેકિંગ']),
+];
+G.u6=[
+g('આઠ હેડ સિદ્ધાંત','ફેશન ડ્રોઇંગમાં પુખ્ત વ્યક્તિની ઊંચાઈ આઠ માથાની લંબાઈમાં વહેંચાય છે, જેથી શરીરનું પ્રમાણ જળવાય.','1 હડપચી, 2 બસ્ટ, 3 કમર, 4 હિપ/ક્રોચ~આશરે 6 ઘૂંટણ, 8 તળિયું~બાળકોમાં હેડ ઓછા હોય છે',['આઠ હેડ સિદ્ધાંતમાં કુલ ઊંચાઈ|8 હેડ લંબાઈ|5 હેડ લંબાઈ|12 હેડ લંબાઈ|3 હેડ લંબાઈ','પુખ્તની સરખામણીએ નાના બાળકની આકૃતિમાં|ઓછી હેડ લંબાઈ હોય છે|વધુ હેડ લંબાઈ હોય છે|સરખી હેડ લંબાઈ હોય છે|કોઈ પ્રમાણ હોતું નથી']),
+g('સાંધા, સ્નાયુ અને બાંધાના પ્રકાર','સાંધા નક્કી કરે છે કે કપડામાં ક્યાં હલનચલનની જગ્યા જોઈએ. બાંધાનો પ્રકાર કઈ રેખા શોભશે તે બતાવે છે.','સાંધા: ગરદન, ખભો, કોણી, કાંડું, હિપ, ઘૂંટણ, ઘૂંટી~પ્રકાર: ઊંચો, ઠીંગણો, જાડો, પાતળો~ઊભી રેખા ઊંચાઈ વધારે; આડી રેખા પહોળાઈ વધારે',['કઈ રેખાથી વ્યક્તિ ઊંચી દેખાય છે?|ઊભી|આડી|પહોળી ગોળ|મોટા ચોકડા','બાંય વળે તે માટે કયા સાંધા પર ઈઝ જોઈએ?|કોણી|ઘૂંટી|ઘૂંટણ|હિપ']),
+g('કપડાંનું સ્કેચિંગ','પહેલાં હળવેથી આકૃતિ દોરો, પછી કપડું અને પછી સીમ, ખિસ્સાં, ફાસ્ટનર જેવી વિગતો. આગળ-પાછળનું ફ્લેટ સ્કેચ રાખો.','ફ્લેટ સ્કેચ દરજીને મદદ કરે~સિલાઈ રેખા તૂટક બતાવો~કાપડ અને રંગ નોંધો',['ફ્લેટ સ્કેચ મુખ્યત્વે શું બતાવે છે?|કપડાની બનાવટની વિગતો|ભાવ પત્રક|મશીનની મોટર|દોરાનો વણાટ']),
+g('શરીરનાં માપ: મહત્ત્વ અને રીત','સાચાં માપથી સારું ફિટિંગ આવે અને કાપડ બચે. ફિટ કપડાં ઉપર, નક્કી ક્રમમાં, વ્યક્તિ સહજ ઊભી હોય ત્યારે માપ લો.','મહત્ત્વ: ફિટ, આરામ, ઓછા ફેરફાર~ટેપ ખૂબ ન ખેંચો~ઊભા રહેવાની ઢબ અને ખાસ બાબતો નોંધો',['માપ આપતી વખતે વ્યક્તિએ કેવી રીતે ઊભા રહેવું?|સીધા અને સહજ|આગળ ઝૂકીને|એક પગ પર|શ્વાસ જોરથી રોકીને','બસ્ટ ક્યાંથી માપવું?|સૌથી ભરાવદાર ભાગ ફરતે|હડપચી નીચે|કાંડા પર|સાઇડ સીમ પર']),
+g('મેઝરમેન્ટ ચાર્ટ અને ફેરફાર','ચાર્ટમાં દરેક ગ્રાહક કે સ્ટાન્ડર્ડ સાઇઝનાં માપ નોંધાય છે. ફિટિંગ પછીનો ફેરફાર લખો જેથી આગલો ઓર્ડર સાચો થાય.','તારીખ અને એકમ લખો~સ્ટાન્ડર્ડ સાઇઝ S, M, L, XL~ભવિષ્યના ફેરફાર માટે માર્જિન રાખો',['સાઇઝ ચાર્ટ મુખ્યત્વે શેમાં ઉપયોગી છે?|સ્ટાન્ડર્ડ સાઇઝ અને રેકોર્ડ માટે|મશીનમાં તેલ પૂરવા|કાપડ રંગવા|દોરો કાપવા']),
+g('કપડાંમાં ફેરફાર (ઓલ્ટરેશન)','ઓલ્ટરેશનથી કપડું ગ્રાહક પ્રમાણે ગોઠવાય છે: ટૂંકું, લાંબું, ફિટ કે ઢીલું કરવું. પહેરાવી, પિન લગાવી, પછી સીવો.','ઢીલું કરવા વધારાનું સીમ એલાવન્સ જોઈએ~બંને બાજુ સરખો ફેરફાર~સિલાઈ પછી ફરી તપાસો',['કપડું ફિટ (તંગ) કરવાને શું કહે છે?|ટેકિંગ ઇન|લેટિંગ આઉટ|ફ્લેરિંગ|ફેસિંગ']),
+g('પેટર્ન અને પેટર્ન પરની માહિતી','પેપર પેટર્ન કટિંગ માટેનો નમૂનો છે. દરેક ટુકડા પર તેને સાચો કાપવા અને જોડવા જરૂરી માહિતી હોય છે.','નામ, સાઇઝ, પીસ નંબર, કટ સંખ્યા~ગ્રેન લાઇન, ફોલ્ડ લાઇન~નોચ અને ડ્રિલ માર્ક~સીમ એલાવન્સ',['પેટર્ન પર સેલ્વેજને સમાંતર રખાતી તીરવાળી રેખા|ગ્રેન લાઇન|કટિંગ લાઇન|ફોલ્ડ લાઇન|હેમ લાઇન','પેટર્ન પરના નોચ શેમાં કામ આવે?|જોડતી વખતે ટુકડા મેળવવા|હેમ શણગારવા|બટન પકડવા|ભાવ બતાવવા']),
+g('પેટર્ન ડ્રાફ્ટિંગના શબ્દો અને સિદ્ધાંતો','ડ્રાફ્ટિંગમાં માપ પરથી સપાટ પેટર્ન દોરાય છે; ડ્રેપિંગમાં કાપડને સીધું ડમી પર આકાર અપાય છે. બેલેન્સ, ઈઝ અને ચોકસાઈ મુખ્ય સિદ્ધાંત છે.','બ્લોક, સ્ટાઇલ લાઇન, ડાર્ટ મેનિપ્યુલેશન~આકાર આપ્યા પછી એલાવન્સ ઉમેરો~ટોઇલથી ચકાસો',['ડમી પર સીધું કાપડ ગોઠવી પેટર્ન બનાવવાની રીત|ડ્રેપિંગ|ડ્રાફ્ટિંગ|ગ્રેડિંગ|સ્પ્રેડિંગ','પેટર્નને મોટી-નાની સાઇઝમાં બનાવવાને શું કહે છે?|ગ્રેડિંગ|ફ્યુઝિંગ|બેસ્ટિંગ|ડાર્નિંગ']),
+g('લેઆઉટ','લેઆઉટ એટલે કટિંગ પહેલાં કાપડ પર પેટર્નના ટુકડા ગોઠવવા. સાચો ગ્રેન અને ઓછો બગાડ લક્ષ્ય છે.','લંબાઈ, પહોળાઈ, ડબલ અને કોમ્બિનેશન ફોલ્ડ~એકતરફી ડિઝાઇન માટે ઓપન લેઆઉટ~નેપ કે દિશાવાળી પ્રિન્ટ માટે વન-વે લેઆઉટ~મોટા ટુકડા પહેલાં મૂકો',['એક દિશાવાળી પ્રિન્ટના કાપડ માટે જોઈએ|વન-વે (નેપ) લેઆઉટ|રેન્ડમ લેઆઉટ|ફક્ત બાયસ લેઆઉટ|દિશા અવગણતું લેઆઉટ','લેઆઉટમાં કયા ટુકડા પહેલાં મુકાય?|મોટા ટુકડા|નાનાં ફેસિંગ|લૂપ|પોકેટ ફ્લેપ']),
+g('સ્પ્રેડિંગની રીત અને મશીન','જથ્થાબંધ કટિંગ માટે કાપડનાં અનેક પડ સરખાં પાથરવાં એ સ્પ્રેડિંગ છે. તે હાથથી, સેમી-ઓટોમેટિક કે ઓટોમેટિક હોય.','પડમાં ખેંચાણ નહીં~ધાર સીધી રાખો~વન-વે કે ફેસ-ટુ-ફેસ સ્પ્રેડિંગ~ઉપર માર્કર મૂકો',['જથ્થાબંધ કટિંગ માટે કાપડનાં ઘણાં પડ પાથરવાને શું કહે છે?|સ્પ્રેડિંગ|ફ્યુઝિંગ|ગ્રેડિંગ|શરિંગ','કટિંગ રૂમમાં માર્કર એટલે|પેટર્નના બધા ટુકડાની આયોજિત ગોઠવણ|ફક્ત રંગીન પેન|બટન ગાઇડ|સોયનો પ્રકાર']),
+];
+G.u7=[
+g('સાડીનો ચણિયો (પેટિકોટ)','4, 6 કે 8 કળીઓ કમરપટ્ટા સાથે જોડેલું અંદરનું વસ્ત્ર, જેમાં નાડી હોય છે.','કમર, હિપ અને લંબાઈ માપો~કળીઓ જોડો, પછી સાઇડ સ્લિટ (પ્લેકેટ)~નેફાવાળો બેલ્ટ લગાવો અને હેમ કરો',['પેટિકોટની પેનલને સામાન્ય રીતે શું કહે છે?|કળી|કફ|યોક|વેલ્ટ']),
+g('લેડીઝ ટોપ અને ટૂંકી કુર્તી','બોડીસ બ્લોક પર આધારિત સાદું ઉપરનું વસ્ત્ર, જેમાં ગળા અને બાંયની પસંદગી હોય છે.','બસ્ટ, કમર, હિપ, લંબાઈ, ખભા માપો~ડાર્ટ, ગળું, ખભા, બાંય, સાઇડ, હેમ~આર્મહોલ ફિટ તપાસો',['કુર્તીમાં ખભાની સીમ ક્યારે જોડાય છે?|ખુલ્લી બાંય લગાવતાં પહેલાં|છેલ્લા પેકિંગ પછી|બાંયની હેમ પછી જ|ક્યારેય નહીં']),
+g('લેડીઝ સૂટ બનાવટ','કમીઝ સાથે સલવાર, ચૂડીદાર કે પેન્ટ. પગના નીચેના ભાગમાં ચુસ્ત બેસે તે માટે ચૂડીદાર બાયસ પર કપાય છે.','બધા ભાગ માટે કાપડ અંદાજો~આગળ-પાછળ પ્રિન્ટ મેળવો~બસ્ટ, હિપ અને સીટ પર ફિટ તપાસો',['ચૂડીદાર સામાન્ય રીતે કેવી રીતે કપાય છે?|બાયસ પર|સેલ્વેજ પર|ફક્ત લંબાઈની ગડીના છેડે|ફક્ત પહોળાઈના ગ્રેન પર']),
+g('નાઇટવેર','ઢીલાં, નરમ વસ્ત્ર જેવાં કે નાઇટી કે નાઇટ સૂટ (વન પીસ કે ટુ પીસ). આરામ અને સહેલી ધોલાઈ સૌથી અગત્યની.','નરમ સુતર કે બ્લેન્ડ~પૂરતી ઈઝ~યોક, ગેધર અને પ્લેકેટ સામાન્ય~મજબૂત, સુંવાળી સીમ',['નાઇટવેરનો સૌથી અગત્યનો ગુણ|આરામ|કડકપણું|ચુસ્ત ફિટ|ભારે ટ્રિમિંગ']),
+g('સાડી બ્લાઉઝ','ચુસ્ત બેસતું વસ્ત્ર, તેથી માપ અને ડાર્ટ ચોક્કસ હોવાં જોઈએ. સામાન્ય સ્ટાઇલ: 3-ડાર્ટ, 4-ડાર્ટ અને પ્રિન્સેસ કટ.','બસ્ટ, અંડર-બસ્ટ, કમર, બ્લાઉઝ લંબાઈ, બાંય~ક્રોસ કટ ટુકડા સારું ફિટ આપે~આગળ કે પાછળ હૂક પટ્ટી~ઢીલું કરવા માર્જિન રાખો',['સાડી બ્લાઉઝને ચુસ્ત આકાર મુખ્યત્વે શેનાથી મળે છે?|ડાર્ટ|હેમની પ્લીટ|નાડીનું કેસિંગ|ફ્લાય ઝિપ']),
+g('બાળકોના ડ્રેસ','ફ્રોક, રોમ્પર જેવાં વસ્ત્રોમાં નરમ કાપડ, વધવા માટે જગ્યા અને સલામત ટ્રિમ જોઈએ.','છૂટા પડે તેવા નાના ભાગ અને લાંબી દોરી ટાળો~પાછળ કે ખભે સહેલો ખુલ્લો ભાગ~યોક, ગેધર, પફ બાંય સામાન્ય',['નાના બાળકના વસ્ત્રમાં શું ટાળવું?|ઢીલાં ટાંકેલાં નાનાં બટન|નરમ સુતર|સુંવાળી સીમ|સહેલો ખુલ્લો ભાગ']),
+g('જેન્ટ્સ કુર્તો અને પાયજામો','સાઇડ સ્લિટ અને ખિસ્સાંવાળો ઢીલો સીધો કુર્તો, નાડીવાળા પાયજામા સાથે પહેરાય છે.','છાતી, લંબાઈ, ખભા, બાંય, ગળું માપો~આગળની પટ્ટી અને સ્ટેન્ડ કોલર~સાઇડ પોકેટ અને સ્લિટ મજબૂત કરો~પાયજામાનું ક્રોચ અને નેફો',['પાયજામાની કમર સામાન્ય રીતે શેનાથી ફિનિશ થાય છે?|નાડીવાળા નેફાથી|ફ્લાય ઝિપથી|શૉલ કોલરથી|બાયસ પ્લેકેટથી']),
+g('કેઝ્યુઅલ શર્ટ','ભાગ: ફ્રન્ટ, બેક, યોક, કોલર, બાંય, કફ, ખિસ્સું અને બટન પટ્ટી.','ક્રમ: પટ્ટી, ખિસ્સું, યોક, ખભા, કોલર, બાંય, સાઇડ સીમ, કફ, હેમ~ફ્લેટ ફેલ્ડ કે ઓવરલોક સીમ~કોલરની બંને અણી સરખી તપાસો',['શર્ટના ખભા અને ઉપલી પીઠ પરનો આકારવાળો ભાગ|યોક|ગસેટ|કળી|વેલ્ટ','ગરદનનું માપ શેના માટે સૌથી અગત્યનું?|કોલર|પેન્ટની હેમ|પેટિકોટ|ખિસ્સું']),
+g('પેન્ટ (ટ્રાઉઝર)','પેન્ટ માટે કમર, સીટ, ક્રોચ, જાંઘ, ઘૂંટણ, મોરી અને લંબાઈનાં માપ જોઈએ. ક્રોચ અને સીટનું ફિટ આરામ નક્કી કરે છે.','પગ જોડતાં પહેલાં ખિસ્સાં અને ફ્લાય~ઇન્ટરલાઇનિંગ અને લૂપવાળો કમરપટ્ટો~તાણવાળા ભાગ પર બાર ટેક~ક્રીઝ પ્રેસ કરો',['પેન્ટના ફિટ માટે ખાસ કયું માપ છે?|ક્રોચ ઊંડાઈ|આર્મહોલ|ગળાની પહોળાઈ|બસ્ટ પોઇન્ટ','પેન્ટમાં ફ્લાય અને સીમ પછી સામાન્ય રીતે શું લગાવાય છે?|કમરપટ્ટો|પેટર્ન પેપર|માર્કર|સ્વોચ']),
+g('કાપડનો અંદાજ','ખરીદતાં પહેલાં કાપડ અંદાજો. તે માપ, કાપડની પહોળાઈ, સ્ટાઇલ, પ્રિન્ટની દિશા અને સંકોચન પર આધારિત છે.','નાનો લેઆઉટ બનાવી તપાસો~હેમ, સીમ અને સંકોચન માટે ઉમેરો~પહોળા કાપડમાં સામાન્ય રીતે ઓછી લંબાઈ લાગે',['કપડા માટે કેટલું કાપડ જોઈએ તે પર શું અસર કરે છે?|કાપડની પહોળાઈ|ચોકનો રંગ|ઇસ્ત્રીની બ્રાન્ડ|ખુરશીની ઊંચાઈ']),
+g('ફિટિંગ તપાસ','સારું ફિટ પાંચ મુદ્દે પરખાય: ઈઝ, લાઇન, ગ્રેન, બેલેન્સ અને સેટ. પહેરનાર ઊભા રહે, બેસે અને ચાલે ત્યારે તપાસો.','ઈઝ: આરામ~લાઇન: સીમ જ્યાં હોવી જોઈએ ત્યાં સીધી~ગ્રેન: બરાબર લટકે~બેલેન્સ: બંને બાજુ સમાન~સેટ: અનિચ્છનીય કરચલી નહીં',['કપડામાં અનિચ્છનીય કરચલી શેની ખામી બતાવે છે?|સેટ|રંગ|લેબલ|ટ્રિમિંગ','સારા ફિટનું કયું ધોરણ છે?|બેલેન્સ|ભાવ|પેકિંગ|બ્રાન્ડ']),
+g('પ્રેસિંગ, ફિનિશિંગ અને ફોલ્ડિંગ','પ્રેસિંગમાં ઇસ્ત્રી ઊંચકી-મૂકી વરાળ અને દબાણ અપાય છે; આયર્નિંગમાં ઘસડાય છે. ફિનિશિંગમાં દોરા કાપવા, ફાસ્ટનર, પ્રેસ, ગડી અને પેકિંગ આવે.','ગરમી પહેલાં ટુકડા પર ચકાસો~સુતર-લિનન વધુ ગરમી; સિન્થેટિક ઓછી~નાજુક કાપડ પર પ્રેસ ક્લોથ~જથ્થાબંધ કામ માટે ઇલેક્ટ્રિક સ્ટીમ પ્રેસ',['કયા કાપડને સૌથી ઓછું ઇસ્ત્રી તાપમાન જોઈએ?|નાયલોન|સુતર|લિનન|શણ','છૂટા દોરા કાપવા એ શેનો ભાગ છે?|ફિનિશિંગ|ડ્રાફ્ટિંગ|સ્પ્રેડિંગ|માપવું']),
+g('ખાસ ઇન્ડસ્ટ્રિયલ મશીન','ડબલ નીડલ, ગાજ, બટન ટાંકવાનું, ઝિગઝેગ, બાર ટેક અને ફીડ-ઓફ-ધ-આર્મ મશીન પર અભ્યાસ કરો.','પહેલાં ટુકડા પર સેટ કરો~ગાર્ડ લગાવેલા રાખો~ચાલુ મશીનમાં ક્લેમ્પ નીચે હાથ ન નાખો',['ઝિગઝેગ મશીન શેમાં ઉપયોગી છે?|લેસ અને ઇલાસ્ટિક લગાવવા|કોલર પ્રેસ કરવા|પડ કાપવા|ફ્યુઝિંગ']),
+g('માસ પ્રોડક્શન અને કામનો ક્રમ','ફેક્ટરીમાં દરેક ઓપરેટર થોડાં જ કામ કરે છે. ઓપરેશન બ્રેકડાઉનમાં કામ અને જરૂરી મશીન ક્રમમાં લખાય છે.','પહેલાં નાના ભાગ, પછી જોડાણ~બંડલ લાઇનમાં આગળ વધે~લાઇન બેલેન્સિંગથી રાહ ઘટે~જથ્થા પહેલાં સેમ્પલ મંજૂર થાય',['ઓપરેશન બ્રેકડાઉન એટલે|મશીન સાથે સિલાઈ પગલાંની ક્રમવાર યાદી|મશીન રિપેરનું બિલ|બગડેલું કપડું|કાપડ ટેસ્ટ','ઇન્ડસ્ટ્રીમાં પહેલું ટ્રાયલ ગારમેન્ટ બનાવનાર|સેમ્પલિંગ ટેલર|સ્પ્રેડર|પેકર|ડાયર']),
+g('ડાઘ અને ડાઘ દૂર કરવા','પહેલાં ડાઘ ઓળખો: વનસ્પતિ, પ્રાણીજ, ચીકણો, ખનિજ કે રંગ. તાજો હોય ત્યારે સાફ કરો, છુપા ભાગ પર ચકાસો અને બહારથી વચ્ચે તરફ કામ કરો.','લોહી: ઠંડું પાણી, ગરમ ક્યારેય નહીં~ગ્રીસ: શોષક પાવડર, પછી ડિટર્જન્ટ કે સોલ્વન્ટ~કાટ: લીંબુનો રસ અને મીઠું~ચ્યુઇંગ ગમ: બરફથી કડક કરી ખોતરો~શાહી: સ્પિરિટ',['તાજો લોહીનો ડાઘ શેનાથી ધોવો?|ઠંડા પાણીથી|ઊકળતા પાણીથી|ગરમ ઇસ્ત્રીથી|તેલથી','સફેદ સુતરાઉ પરનો કાટનો ડાઘ શેનાથી જાય?|લીંબુનો રસ અને મીઠું|દૂધ|મશીન ઓઇલ|સ્ટાર્ચ','ચ્યુઇંગ ગમ કાઢવા પહેલાં|બરફથી કડક કરવી|ઇસ્ત્રી કરવી|ગરમ તેલમાં પલાળવું|ભીના હાથે જોરથી ઘસવું']),
+g('ગારમેન્ટ તપાસ અને સુધારણા','દરેક કપડાને સ્પેસિફિકેશન સામે તપાસો: માપ, સિલાઈ, ડાઘ, કાપડની ખામી અને ટ્રિમ. ખામી માર્ક કરી સુધારવા મોકલો.','ઉપરથી નીચે, બહાર પછી અંદર તપાસો~ક્રિટિકલ, મેજર અને માઇનર ખામી~રિપેર પછી ફરી તપાસો',['પહેરનારને નુકસાન કરે તેવી ખામી, જેમ કે અંદર રહેલી સોય|ક્રિટિકલ|માઇનર|સ્વીકાર્ય|સુશોભન','કપડાનાં માપ શેની સામે તપાસાય છે?|સ્પેસિફિકેશન શીટ|હાજરી પત્રક|ઓઇલ ચાર્ટ|ફી રસીદ']),
+g('ક્વોલિટી કંટ્રોલ અને ઇન્સ્પેક્શન','ક્વોલિટી કંટ્રોલ કામનું આયોજન અને તપાસ કરે છે જેથી ઉત્પાદન ધોરણ મુજબ બને. તે ફક્ત ખામી શોધતું નથી, અટકાવે છે.','જરૂર: ગ્રાહક સંતોષ, ઓછો બગાડ અને રીવર્ક~તબક્કા: કાચો માલ, ચાલુ પ્રક્રિયા, અંતિમ~પ્રકાર: પૂરી કે સેમ્પલ તપાસ~ક્વોલિટી કંટ્રોલર નોંધ અને રિપોર્ટ કરે',['સિલાઈ ચાલુ હોય ત્યારે થતી તપાસ|ઇન-પ્રોસેસ ઇન્સ્પેક્શન|કાચા માલની તપાસ|શિપિંગ પછી ઓડિટ|માર્કેટ સર્વે','ક્વોલિટી કંટ્રોલનો મુખ્ય હેતુ|ધોરણ જાળવવું અને ખામી અટકાવવી|બગાડ વધારવો|તપાસ ટાળવી|મશીનનો અવાજ વધારવો']),
+g('કટિંગ મશીન','જથ્થાબંધ કટિંગ માટે પાવર મશીન વપરાય છે. પડની ઊંચાઈ અને આકાર પ્રમાણે પસંદ કરો.','સ્ટ્રેટ નાઇફ: સૌથી સામાન્ય, ઊંચા પડ~રાઉન્ડ નાઇફ: સીધી રેખા, ઓછા પડ~બેન્ડ નાઇફ: નાના ભાગ ચોકસાઈથી~ડાઇ કટર અને કમ્પ્યુટર કે લેસર કટિંગ',['ઊંચા પડ માટે સૌથી સામાન્ય પોર્ટેબલ કટિંગ મશીન|સ્ટ્રેટ નાઇફ|ગાજ મશીન|ઓવરલોક|બાર ટેક','બેન્ડ નાઇફ મશીન શેના માટે શ્રેષ્ઠ?|નાના ભાગનું ચોક્કસ કટિંગ|બટન ટાંકવા|પ્લીટ પ્રેસ કરવા|દોરો વીંટવા']),
+g('ફ્યુઝિંગ ટેક્નોલોજી','ફ્યુઝિંગમાં રેઝિન ચઢાવેલું ઇન્ટરલાઇનિંગ કાપડ સાથે ચોંટાડાય છે. તે કોલર, કફ, પટ્ટી અને કમરપટ્ટાને આકાર આપે છે.','ત્રણ નિયંત્રણ: તાપમાન, દબાણ, સમય~વધુ ગરમીથી રેઝિન બહાર દેખાય કે ચમક આવે~પીલ સ્ટ્રેન્થ ચકાસો',['ફ્યુઝિંગનાં ત્રણ મુખ્ય નિયંત્રણ|તાપમાન, દબાણ અને સમય|દોરો, સોય અને તેલ|સાઇઝ, ભાવ અને રંગ|તાણો, વાણો અને બાયસ','ફ્યુઝિબલ ઇન્ટરલાઇનિંગ સામાન્ય રીતે ક્યાં વપરાય?|કોલર અને કફમાં|નાડીમાં|ડાર્નિંગ દોરામાં|ઝિપના દાંતામાં']),
+g('પ્રેસિંગ: સાધન, રીત અને મહત્ત્વ','પ્રેસિંગ સીમ અને આકાર બેસાડે છે અને વ્યાવસાયિક ફિનિશ આપે છે. તે સિલાઈ દરમિયાન અને અંતે થાય છે.','સાધન: સ્ટીમ આયર્ન, પ્રેસિંગ ટેબલ, સ્લીવ બોર્ડ, ટેલર હેમ, સીમ રોલ, પ્રેસ ક્લોથ~રીત: ડ્રાય પ્રેસિંગ, સ્ટીમ પ્રેસિંગ, ટોપ પ્રેસિંગ~ગરમી, ભેજ, દબાણ અને સમય નિયંત્રિત કરો',['સિલાઈ દરમિયાન પ્રેસિંગ કેમ અગત્યનું?|સીમ અને આકાર બેસાડી સુઘડ ફિનિશ આપે છે|સિલાઈની જરૂર રહેતી નથી|કાપડ કાપે છે|સોય ધારદાર કરે છે']),
+g('ટ્રાયલ રૂમ: જરૂર અને સ્પેસિફિકેશન','ટ્રાયલ રૂમમાં ગ્રાહક ખાનગીમાં કપડું પહેરી જોઈ શકે, જેથી ફિટ તપાસી ફેરફાર માર્ક કરી શકાય.','દરવાજા કે જાડા પડદાથી ગોપનીયતા~સારો સરખો પ્રકાશ અને હવાની અવરજવર~પૂરી લંબાઈનો અરીસો, શક્ય હોય તો એકથી વધુ ખૂણે~હૂક, સ્ટૂલ, સાફ ફર્શ અને પૂરતી જગ્યા~કેમેરા નહીં',['ટ્રાયલ રૂમની સૌથી જરૂરી સુવિધા|પૂરી લંબાઈના અરીસા સાથે ગોપનીયતા|સીવણ મશીન|કટિંગ ટેબલ|કાપડનું રેક']),
+g('સ્કેચિંગ અને ડ્રાફ્ટિંગ: લેડીઝ વેર','ટોપ, ટૂંકી કુર્તી, સૂટ, નાઇટવેર (વન કે ટુ પીસ) અને સાડી બ્લાઉઝ માટે: આગળ-પાછળ સ્કેચ કરો, માપ લખો, પછી ભાગ ડ્રાફ્ટ કરો.','બોડીસ બ્લોકથી શરૂ કરો~ગળું, ડાર્ટ, બાંય અને લંબાઈના ફેરફાર માર્ક કરો~ગ્રેન, નોચ અને કટ સંખ્યા લખો',['ડ્રાફ્ટિંગ પહેલાં શું કરવું જોઈએ?|કપડાનું સ્કેચ કરી માપ લખવાં|હેમ સીવવી|પ્રેસ કરવું|પેક કરવું']),
+g('બાળકોનાં વસ્ત્ર: નવજાત, ટોડલર અને બાળક','ઉંમર પ્રમાણે સ્ટાઇલ પસંદ કરો. નવજાત માટે ખૂબ નરમ, સહેલાઈથી ખૂલતાં; ટોડલર માટે હલનચલનની જગ્યા; મોટાં બાળકો માટે મજબૂતી અને સ્ટાઇલ.','નવજાત: ઝભલું, રોમ્પર; ઓછી સીમ, ખૂંચે તેવી ટ્રિમ નહીં~ટોડલર: ફ્રોક, રોમ્પર; સહેલો ખુલ્લો ભાગ, નેપી માટે જગ્યા~બાળક: ફ્રોક, શર્ટ, ચડ્ડી; વધવાનું માર્જિન~સ્કેચ, ડ્રાફ્ટ, અંદાજ, કટિંગ, સિલાઈ, ફિટ તપાસ',['નવજાત માટેના વસ્ત્રમાં શ્રેષ્ઠ પસંદગી|સહેલાઈથી ખૂલતું નરમ સુતરાઉ|કડક ડેનિમ|ભારે જરીકામ|ગળે તંગ ઇલાસ્ટિક']),
+g('સ્કેચિંગ અને ડ્રાફ્ટિંગ: જેન્ટ્સ વેર','કુર્તો, પાયજામો, કેઝ્યુઅલ શર્ટ અને પેન્ટ માટે: સ્કેચ કરો, માપ લો, પછી દરેક ભાગ એલાવન્સ સાથે ડ્રાફ્ટ કરો.','શર્ટ: ફ્રન્ટ, બેક, યોક, બાંય, કોલર, કફ, ખિસ્સું~પેન્ટ: ફ્રન્ટ, બેક, કમરપટ્ટો, ફ્લાય, ખિસ્સાં~જોડાતી ધાર સરખી છે કે તપાસો',['કેઝ્યુઅલ શર્ટ માટે ડ્રાફ્ટ થતો ભાગ કયો?|યોક|કળી|ચૂડીદારનો પગ|સાડીનો ફોલ']),
+];
+G.pr=[
+g('પ્રોજેક્ટનું આયોજન','ભણેલાં કપડાંમાંથી કોઈ પણ ચાર પસંદ કરો. દરેક માટે સ્પેસિફિકેશન શીટ, પેટર્ન અને તૈયાર કપડું બનાવો.','જુદાં કૌશલ્ય દેખાય તેવી પસંદગી~સમયનું આયોજન~ફોટા અને નોંધ પોર્ટફોલિયો તરીકે રાખો',['ટ્રેડ પ્રોજેક્ટમાં કેટલાં કપડાં બનાવવાનાં છે?|ચાર|એક|બે|દસ']),
+g('સ્પેસિફિકેશન શીટ','સ્પેસિફિકેશન શીટ કપડું ચોક્કસ કેવી રીતે બનાવવું તે કોઈને પણ જણાવે છે.','આગળ-પાછળનું ફ્લેટ સ્કેચ~સાઇઝ અને ટોલરન્સ સાથે માપ~કાપડ, ટ્રિમ, દોરો~સીમ અને ટાંકાના પ્રકાર, SPI~ખર્ચ',['સ્પેસિફિકેશન શીટમાં શું હોય છે?|સ્કેચ, માપ, કાપડ અને ટ્રિમ|ફક્ત વિદ્યાર્થીનું નામ|ફક્ત ભાવ|પરીક્ષાની તારીખ']),
+];
+G.es0=[
+g('એમ્પ્લોયબિલિટી સ્કિલ્સ અને ભવિષ્યનું કામ','આ દરેક નોકરીમાં ઉપયોગી કૌશલ્યો છે: વાતચીત, ટીમવર્ક, સમસ્યા ઉકેલ, ડિજિટલ ઉપયોગ અને શીખતા રહેવાની ટેવ.','નોકરી મેળવવા અને ટકાવવામાં મદદ~ટેક્નોલોજીથી કામ બદલાઈ રહ્યું છે',['એમ્પ્લોયબિલિટી સ્કિલ્સ એટલે|અનેક નોકરીમાં ઉપયોગી કૌશલ્યો|ફક્ત મશીન રિપેર કૌશલ્ય|ફક્ત શાળાના ગુણ|શોખ']),
+g('ગ્રોથ માઇન્ડસેટ અને ક્રિટિકલ થિંકિંગ','ગ્રોથ માઇન્ડસેટ એટલે મહેનતથી ક્ષમતા વધે. ક્રિટિકલ થિંકિંગ એટલે નિર્ણય પહેલાં હકીકત અને વિકલ્પ તપાસવા.','ભૂલમાંથી શીખો~સમસ્યા નક્કી કરો, વિકલ્પ લખો, પસંદ કરો, સમીક્ષા કરો',['ગ્રોથ માઇન્ડસેટ શું માને છે?|મહેનતથી ક્ષમતા સુધરી શકે|પ્રતિભા ક્યારેય બદલાતી નથી|ભૂલ છુપાવવી જોઈએ|ITI પછી શીખવાનું બંધ']),
+];
+G.es1=[
+g('રસ, નોકરી, કારકિર્દી અને માર્ગો','નોકરી એટલે પગાર માટેનું કામ; કારકિર્દી એટલે વિકાસની લાંબી સફર. રસ અને ક્ષમતાને બજારની માંગ સાથે મેળવો.','સ્થાનિક નોકરી બજાર તપાસો~માર્ગ: નોકરી, એપ્રેન્ટિસશિપ, સ્વરોજગાર, આગળ અભ્યાસ',['કારકિર્દી નોકરીથી કેવી રીતે જુદી છે?|તે વિકાસનો લાંબા ગાળાનો માર્ગ છે|એક દિવસનું કામ છે|હંમેશાં વિના પગાર છે|એક જ કામ છે']),
+g('SMART લક્ષ્ય','સારાં લક્ષ્ય Specific, Measurable, Achievable, Relevant અને Time-bound (ચોક્કસ, માપી શકાય, સાધ્ય, સુસંગત, સમયબદ્ધ) હોય છે.','એક્શન પ્લાન લખો~નિયમિત સમીક્ષા કરો',['SMART માં T એટલે|Time-bound (સમયબદ્ધ)|Technical|Total|Tailored']),
+];
+G.es2=[
+g('કમ્પ્યુટરની પ્રાથમિક માહિતી, Word અને Excel','ઇનપુટ-આઉટપુટ સાધનો, ફાઇલ અને ફોલ્ડર જાણો. Word માં દસ્તાવેજ લખાય છે અને Excel માં હરોળ-કોલમમાં ગણતરી થાય છે.','Ctrl+C કોપી, Ctrl+V પેસ્ટ, Ctrl+S સેવ~Excel ફોર્મ્યુલા = થી શરૂ થાય~=SUM(A1:A5) સરવાળો કરે',['Excel ફોર્મ્યુલા શેનાથી શરૂ થાય?|=|#|@|&','ફાઇલ સેવ કરવા કઈ કી જોડી?|Ctrl + S|Ctrl + C|Alt + F4|Ctrl + V']),
+g('ઇન્ટરનેટ, ઇમેઇલ અને ઓનલાઇન સલામતી','સર્ચ, ઇમેઇલ અને મીટિંગ ટૂલ વિનમ્રતા અને સલામતીથી વાપરો. OTP કે પાસવર્ડ ક્યારેય ન આપો.','ઇમેઇલ: સ્પષ્ટ વિષય, અભિવાદન, ટૂંકું લખાણ~ક્લિક પહેલાં લિંક તપાસો~મજબૂત, જુદા જુદા પાસવર્ડ',['તમારો OTP કોને આપવો?|કોઈને નહીં|ફોન કરનાર કોઈને પણ|ઓનલાઇન નવા મિત્રને|અજાણી વેબસાઇટને']),
+g('મીટિંગ, સોશિયલ મીડિયા, એપ અને IoT','Zoom અને Google Meet પર ઓનલાઇન મીટિંગ થાય છે. IoT એટલે ઇન્ટરનેટ સાથે જોડાયેલાં રોજિંદાં સાધનો.','ન બોલતા હો ત્યારે મ્યૂટ રાખો~પોસ્ટ કરતાં પહેલાં વિચારો',['IoT એટલે|Internet of Things|Input of Text|Index of Tools|Internal office Task']),
+];
+G.es3=[
+g('AI શું છે અને કેવી રીતે શીખે છે','AI થી કમ્પ્યુટર સમજ માગતાં કામ કરી શકે છે. મશીન લર્નિંગ ડેટામાંથી પેટર્ન શીખે છે; ડીપ લર્નિંગ બહુસ્તરીય ન્યુરલ નેટવર્ક વાપરે છે.','નેરો AI ચોક્કસ કામ કરે~જનરલ AI હજી સ્થાપિત ટેક્નોલોજી તરીકે અસ્તિત્વમાં નથી~જનરેટિવ AI લખાણ અને ચિત્ર બનાવે',['મશીન લર્નિંગ એટલે એવી સિસ્ટમ જે|ડેટામાંથી પેટર્ન શીખે છે|ફક્ત વરાળથી ચાલે છે|ક્યારેય ડેટા વાપરતી નથી|સીવણનું એટેચમેન્ટ છે','નવું લખાણ કે ચિત્ર બનાવતું AI|જનરેટિવ AI|મેન્યુઅલ AI|એનાલોગ AI|મિકેનિકલ AI']),
+g('નોકરીમાં AI અને જવાબદાર ઉપયોગ','AI ડિઝાઇનના વિચાર, અભ્યાસ અને નોકરી શોધમાં મદદ કરી શકે, પણ તે ખોટું કે પક્ષપાતી હોઈ શકે. જવાબ ચકાસો અને અંગત માહિતી સુરક્ષિત રાખો.','હકીકત તપાસો~આંધળી નકલ ન કરો~ગોપનીયતાનું માન રાખો',['AI નો જવાબદાર ઉપયોગ એટલે|તેના જવાબ ચકાસવા|બધું માની લેવું|બીજાની ખાનગી માહિતી વહેંચવી|વાંચ્યા વિના જમા કરવું']),
+];
+G.es4=[
+g('નાણાં, બેંકિંગ અને ડિજિટલ પેમેન્ટ','આવક-ખર્ચ નોંધો, પહેલાં બચત કરો, અને બેંક, UPI, વોલેટ, ATM સલામતીથી વાપરો.','બજેટ = આવક અને ખર્ચનું આયોજન~પૈસા મેળવવા UPI PIN ની જરૂર નથી',['UPI થી પૈસા મેળવવા PIN નાખવો પડે?|ના|હા, હંમેશાં|હા, બે વાર|ફક્ત રાત્રે','બજેટ એટલે|આવક અને ખર્ચનું આયોજન|એક પ્રકારની લોન|ATM કાર્ડ|ટેક્સ ઓફિસ']),
+g('લોન, વીમો અને કાનૂની હક','લોન વ્યાજ સાથે પાછી ભરવી પડે; વીમો નુકસાન સામે રક્ષણ આપે. કામદારોને લઘુતમ વેતન જેવા હક છે, અને RTI થી નાગરિક સરકારી કચેરી પાસે માહિતી માગી શકે.','સહી પહેલાં શરતો વાંચો~રસીદો સાચવો',['RTI એટલે|Right to Information (માહિતીનો અધિકાર)|Rate to Income|Right to Insurance|Return of Tax Invoice']),
+];
+G.es5=[
+g('પ્રકાર, અવરોધ અને ધ્યાનથી સાંભળવું','કમ્યુનિકેશન મૌખિક, અમૌખિક, લેખિત કે દૃશ્ય હોય છે. ધ્યાનથી સાંભળવું એટલે પૂરું ધ્યાન આપી સમજ ચકાસવી.','અવરોધ: ઘોંઘાટ, ભાષા, લાગણી, ધારણા',['બોડી લેંગ્વેજ કયા પ્રકારનું કમ્યુનિકેશન છે?|અમૌખિક|લેખિત|મૌખિક|છાપેલું']),
+g('દૃઢતા, સહાનુભૂતિ, ફીડબેક અને મતભેદ','દૃઢ (assertive) બનો: સ્પષ્ટ અને આદરપૂર્ણ, ન નિષ્ક્રિય ન આક્રમક. ફીડબેક કામ વિશે આપો, વ્યક્તિ વિશે નહીં.','"હું" વાળાં વાક્યો વાપરો~બંને પક્ષ સાંભળો',['દૃઢ (assertive) વાતચીત એટલે|સ્પષ્ટ અને આદરપૂર્ણ|ઉદ્ધત અને મોટેથી|ચૂપચાપ સંમતિ|બધાથી દૂર રહેવું']),
+];
+G.es6=[
+g('અભિવાદન, પરિચય અને WH પ્રશ્નો','અભ્યાસ કરો: "Good morning. My name is ___. I study Sewing Technology." WH શબ્દો: what, where, when, who, why, how.','Where સ્થળ પૂછે; when સમય પૂછે',['સ્થળ પૂછવા કયો પ્રશ્ન શબ્દ વપરાય?|Where|When|Who|Why']),
+g('ટેલિફોન, ગ્રુપ ચર્ચા, વાંચન અને લેખન','ફોન પર અભિવાદન કરો, નામ અને હેતુ કહો, સંદેશો નોંધો. લખાણ ટૂંકું અને વિનમ્ર રાખો.','ચર્ચામાં વારાફરતી બોલો~સૂચનાઓ ધ્યાનથી વાંચો~રજા અરજી અને ઇમેઇલ લખો',['કામનો ફોન કૉલ શરૂ કરવાની સારી રીત|અભિવાદન કરી પરિચય આપવો|માંગણી મોટેથી કરવી|ચૂપ રહેવું|ફોન કાપી રાહ જોવી']),
+];
+G.es7=[
+g('મૂલ્યો, વિવિધતા અને લિંગ સમાનતા','ભેદનો આદર કરો, પોતાનો પૂર્વગ્રહ ઓળખો અને સમાનતા, બંધુતા જેવાં બંધારણીય મૂલ્યો પાળો.','બધા સાથે ન્યાયી વર્તન~ટીમના દરેક સભ્યને સામેલ કરો',['કામના સ્થળે લિંગ સમાનતા એટલે|સમાન આદર અને તક|એક લિંગને બધી તક|કોઈ નિયમ નહીં|સરખા કામ માટે જુદો પગાર']),
+g('POSH કાયદો','જાતીય સતામણી અટકાવવાનો 2013 નો કાયદો કામના સ્થળે મહિલાઓનું રક્ષણ કરે છે. 10 કે વધુ કર્મચારીવાળા સ્થળે ઇન્ટર્નલ કમિટી જરૂરી છે.','ફરિયાદ કેવી રીતે કરવી તે જાણો~અંગત મર્યાદાનો આદર કરો',['POSH કાયદો શેના વિશે છે?|કામના સ્થળે જાતીય સતામણી|પ્રદૂષણ નિયંત્રણ|આવકવેરો|મશીન સલામતી']),
+];
+G.es8=[
+g('વ્યાવસાયિક વર્તન, સમય અને ટીમવર્ક','સમયપાલન, પ્રામાણિકતા અને સહકાર રાખો. તાકીદનું અને અગત્યનું કામ પહેલાં કરો.','વચન પાળો~દિવસનું આયોજન કરો',['સારું સમય વ્યવસ્થાપન શેનાથી શરૂ થાય?|પ્રાથમિકતા નક્કી કરવાથી|ગમે તે ક્રમે કામ કરવાથી|બધું કામ મુલતવી રાખવાથી|વિરામ ક્યારેય ન લેવાથી']),
+g('સલામતી, આરોગ્ય અને તણાવ','સારી બેઠક, વિરામ, ઊંઘ અને સમસ્યા વિશે વાત કરીને સલામત અને સ્વસ્થ રહો.','જોખમની જાણ કરો~તણાવ હોય તો મદદ માગો',['કામના સ્થળે ઢીલો વીજ વાયર દેખાય તો|તરત જાણ કરો|અવગણો|તેના પર કપડું લટકાવો|ચકાસવા અડકો']),
+];
+G.es9=[
+g('સસ્ટેનેબિલિટી અને તેના ત્રણ આધાર','સસ્ટેનેબિલિટી એટલે ભવિષ્યને નુકસાન કર્યા વિના આજની જરૂરિયાત પૂરી કરવી. આધાર: પર્યાવરણ, સમાજ અને અર્થતંત્ર.','સિસ્ટમ્સ થિંકિંગ ભાગોનો સંબંધ જુએ~ઘટાડો, ફરી વાપરો, રિસાયકલ કરો',['સસ્ટેનેબિલિટીના ત્રણ આધાર|પર્યાવરણ, સમાજ અને અર્થતંત્ર|તાણો, વાણો અને બાયસ|કાપો, સીવો અને પેક કરો|ફક્ત જમીન, પાણી અને હવા']),
+g('ઊર્જા, ફૂટપ્રિન્ટ અને ગ્રીન કારકિર્દી','સૌર અને પવન ઊર્જા નવીનીકરણીય છે. સીવણમાં વીજળી બચાવો અને કતરણમાંથી બેગ કે પેચવર્ક બનાવો.','બિનજરૂરી મશીન બંધ કરો~અપસાયક્લિંગથી આવક',['નવીનીકરણીય ઊર્જા સ્રોત કયો?|સૌર|કોલસો|ડીઝલ|પેટ્રોલ','દરજીકામમાં ગ્રીન રીત કઈ?|કતરણ ફરી વાપરવી|વેસ્ટ કાપડ બાળવું|મોટર ચાલુ રાખવી|કાપડ બગાડવું']),
+];
+G.es10=[
+g('ઉદ્યોગસાહસિકના ગુણ અને તકો','ઉદ્યોગસાહસિક જરૂરિયાત પારખી આયોજનપૂર્વક જોખમ લે છે, જેમ કે બુટિક કે યુનિફોર્મ સિલાઈ યુનિટ.','પહેલ, ખંત, સર્જનશીલતા~ગ્રાહકો અને હરીફોનો અભ્યાસ',['ઉદ્યોગસાહસિક એટલે|સાહસ શરૂ કરી ચલાવનાર|ફક્ત પગાર માટે કામ કરનાર|બધું જોખમ ટાળનાર|ગ્રાહકને કદી ન મળનાર']),
+g('બિઝનેસ પ્લાન, પડતર અને હિસાબ','ઉત્પાદન, ગ્રાહક, ખર્ચ, ભાવ અને ભંડોળનું આયોજન કરો. વેચાણ ભાવ = માલ + મજૂરી + ઓવરહેડ + નફો.','દરેક વેચાણ અને ખર્ચ નોંધો~વિચાર સ્પષ્ટ રજૂ કરો',['વેચાણ ભાવ બરાબર|કુલ પડતર + નફો|પડતર − નફો|ફક્ત માલ|ફક્ત નફો']),
+g('ભંડોળ, નોંધણી અને માર્કેટિંગ','PMEGP અને મુદ્રા નાના વ્યવસાયને મદદ કરે છે, ઉદ્યમ પોર્ટલ પર MSME નોંધણી થાય છે. 7 P: product, price, place, promotion, people, process, physical evidence.','સોલ પ્રોપ્રાઇટરશિપ સૌથી સાદું સ્વરૂપ~સારી સેવાથી ગ્રાહક ફરી આવે',['ઉદ્યમ (Udyam) રજિસ્ટ્રેશન શેના માટે?|MSME વ્યવસાય|ડ્રાઇવિંગ લાઇસન્સ|શાળા પ્રવેશ|પાસપોર્ટ','માર્કેટિંગના 7 P માંથી એક કયો?|Promotion|Pressing|Pleating|Pinking']),
+];
+G.es11=[
+g('ગ્રૂમિંગ, રિઝ્યૂમે અને ઇન્ટરવ્યૂ','એક પાનાના રિઝ્યૂમેમાં સંપર્ક, શિક્ષણ, કૌશલ્ય અને પ્રોજેક્ટ લખો. ઇન્ટરવ્યૂમાં સુઘડ, સમયસર અને પ્રામાણિક રહો.','પ્રમાણપત્રો અને પોર્ટફોલિયો સાથે રાખો~ટૂંકો સ્વપરિચય તૈયાર કરો',['રિઝ્યૂમે કેવું હોવું જોઈએ?|ટૂંકું, સાચું અને સ્પષ્ટ|ખોટી વિગતોથી ભરેલું|સંપર્ક વિગત વિનાનું|દસ પાનાનું']),
+g('જોબ પોર્ટલ, NAPS અને નેટવર્કિંગ','NAPS એટલે નેશનલ એપ્રેન્ટિસશિપ પ્રમોશન સ્કીમ. કામ શોધવા સત્તાવાર પોર્ટલ, ઓળખાણ અને ઇન્ડસ્ટ્રી મુલાકાત વાપરો.','સાચા નોકરીદાતા જોઇનિંગ ફી માગતા નથી~પ્લેટફોર્મ આધારિત (ગિગ) કામ',['NAPS શેની સાથે સંબંધિત છે?|એપ્રેન્ટિસશિપ|પેન્શન|વીજ બિલ|પાક વીમો']),
+];
+/* interface words: "English=Gujarati" */
+const UI={};
+`Sewing Technology=સીવણ ટેક્નોલોજી
+CTS · NSQF Level 2.5 · One year=CTS · NSQF લેવલ 2.5 · એક વર્ષ
+Course completion=કોર્સની પ્રગતિ
+Theory=થિયરી
+Practical=પ્રેક્ટિકલ
+Employability=એમ્પ્લોયબિલિટી
+Employability skill=એમ્પ્લોયબિલિટી સ્કિલ
+All topics complete.=બધા ટોપિક પૂરા થયા.
+Now keep taking mock tests.=હવે મોક ટેસ્ટ આપતા રહો.
+Quick practice=ઝડપી પ્રેક્ટિસ
+Daily 10=રોજના 10 પ્રશ્નો
+Ten mixed questions=દસ મિશ્ર પ્રશ્નો
+Mistake notebook=ભૂલ નોંધપોથી
+Questions you got wrong=તમે ખોટા પાડેલા પ્રશ્નો
+Mock exam=મોક પરીક્ષા
+75 questions, 2 hours=75 પ્રશ્નો, 2 કલાક
+Trade units=ટ્રેડ યુનિટ
+Home=હોમ
+Learn=શીખો
+Lab=લેબ
+Exam=પરીક્ષા
+Info=માહિતી
+‹ Back=‹ પાછા
+Search all topics=બધા ટોપિક શોધો
+Trade theory and practical=ટ્રેડ થિયરી અને પ્રેક્ટિકલ
+Hours: 840 practical and 240 theory.=કલાક: 840 પ્રેક્ટિકલ અને 240 થિયરી.
+Employability skills (120 hours)=એમ્પ્લોયબિલિટી સ્કિલ્સ (120 કલાક)
+25 of the 75 exam questions come from this subject.=પરીક્ષાના 75 માંથી 25 પ્રશ્નો આ વિષયના હોય છે.
+No topic found. Try a shorter word, such as "seam".=કોઈ ટોપિક મળ્યો નહીં. ટૂંકો શબ્દ લખો, જેમ કે "સીમ".
+Portfolio and finished garments=પોર્ટફોલિયો અને તૈયાર કપડાં
+Take unit quiz=યુનિટ ક્વિઝ આપો
+Topics=ટોપિક
+My practical checklist=મારી પ્રેક્ટિકલ ચેકલિસ્ટ
+A self-practice checklist, not the official marking sheet.=આ સ્વ-અભ્યાસની ચેકલિસ્ટ છે, સત્તાવાર માર્કિંગ શીટ નથી.
+Remember=યાદ રાખો
+Check yourself=જાતે ચકાસો
+✓ Completed (tap to undo)=✓ પૂર્ણ (રદ કરવા ટૅપ કરો)
+Mark as completed=પૂર્ણ થયું તરીકે નોંધો
+‹ Previous=‹ આગળનું
+Next ›=પછીનું ›
+Learn by seeing and doing=જોઈને અને કરીને શીખો
+Stitch and seam lab=ટાંકા અને સીમ લેબ
+Drawings of hand stitches and seams=હાથના ટાંકા અને સીમની આકૃતિ
+Machine explorer=મશીનના ભાગો
+Tap the parts of a lock stitch machine=લોક સ્ટિચ મશીનના ભાગ પર ટૅપ કરો
+Fault finder=ખામી શોધક
+Pick a problem, find the fix=સમસ્યા પસંદ કરો, ઉપાય જાણો
+Flashcards=ફ્લેશકાર્ડ
+Flip to revise any unit=કાર્ડ પલટી પુનરાવર્તન કરો
+Tailor calculator=ટેલર કેલ્ક્યુલેટર
+Units and rough fabric need=એકમ રૂપાંતર અને કાપડનો અંદાજ
+Stitch lab=ટાંકા લેબ
+Tap a number=નંબર પર ટૅપ કરો
+Choose a part=ભાગ પસંદ કરો
+The drawing is simplified; match each part on your own machine.=આકૃતિ સરળ બનાવેલી છે; દરેક ભાગ તમારા મશીન પર ઓળખો.
+All parts=બધા ભાગ
+What is going wrong?=શું તકલીફ છે?
+Switch off the machine before touching the needle area. Ask your instructor about timing faults.=સોયના ભાગને અડતાં પહેલાં મશીન બંધ કરો. ટાઇમિંગની ખામી માટે ઇન્સ્ટ્રક્ટરને પૂછો.
+Answer=જવાબ
+Explain this in your own words, then tap=તમારા શબ્દોમાં સમજાવો, પછી ટૅપ કરો
+‹ Back =‹ પાછા
+Unit converter=એકમ રૂપાંતર
+Inches=ઇંચ
+Centimetres=સેન્ટિમીટર
+Rough fabric need=કાપડનો આશરે અંદાજ
+Garment=કપડું
+Garment length (inch)=કપડાની લંબાઈ (ઇંચ)
+A thumb-rule estimate for adult sizes on 44 inch (112 cm) fabric with no print matching. Always confirm with a layout.=આ 44 ઇંચ (112 સેમી) પનાના કાપડ માટે, પ્રિન્ટ મેચિંગ વિના, આશરે અંદાજ છે. હંમેશાં લેઆઉટથી ખાતરી કરો.
+Enter the length=લંબાઈ લખો
+Kurti / top=કુર્તી / ટોપ
+Kameez with sleeves=બાંયવાળી કમીઝ
+Frock (child)=ફ્રોક (બાળક)
+Gents kurta=જેન્ટ્સ કુર્તો
+Casual shirt=કેઝ્યુઅલ શર્ટ
+Night gown=નાઇટ ગાઉન
+Full mock test=પૂરી મોક ટેસ્ટ
+50 trade theory and 25 employability questions, 2 marks each, 2 hours. You need 33% in each part.=50 ટ્રેડ થિયરી અને 25 એમ્પ્લોયબિલિટી પ્રશ્નો, દરેકના 2 ગુણ, 2 કલાક. દરેક ભાગમાં 33% જરૂરી.
+Start mock exam=મોક પરીક્ષા શરૂ કરો
+Practice=પ્રેક્ટિસ
+Trade theory drill=ટ્રેડ થિયરી અભ્યાસ
+25 questions=25 પ્રશ્નો
+Employability drill=એમ્પ્લોયબિલિટી અભ્યાસ
+Whole question bank=સંપૂર્ણ પ્રશ્ન બેંક
+Clears when you answer correctly=સાચો જવાબ આપતાં પ્રશ્ન નીકળી જાય છે
+Past mock results=અગાઉનાં મોક પરિણામ
+Practical exam tips=પ્રેક્ટિકલ પરીક્ષા માટે સૂચનો
+Read the whole job paper before cutting.=કટિંગ પહેલાં આખું જોબ પેપર વાંચો.
+Check grain, then draft and mark.=ગ્રેન તપાસો, પછી ડ્રાફ્ટ અને માર્ક કરો.
+Stitch a test on a scrap to set tension.=ટેન્શન ગોઠવવા ટુકડા પર ટેસ્ટ સિલાઈ કરો.
+Press at each step.=દરેક પગલે પ્રેસ કરો.
+Trim threads and check measurements before you submit.=જમા કરતાં પહેલાં દોરા કાપો અને માપ તપાસો.
+Revise for viva: tools, machine parts, seams, faults.=વાઇવા માટે: સાધનો, મશીનના ભાગ, સીમ, ખામી ફરી વાંચો.
+Nothing to revise.=પુનરાવર્તન માટે કંઈ નથી.
+Questions you answer wrongly will appear here.=તમે ખોટા પાડેલા પ્રશ્નો અહીં દેખાશે.
+Unit quiz=યુનિટ ક્વિઝ
+Result=પરિણામ
+Try again=ફરી પ્રયાસ કરો
+Revise these=આ ફરી વાંચો
+Every answer was correct.=બધા જવાબ સાચા હતા.
+Correct.=સાચું.
+The correct answer is marked in green.=સાચો જવાબ લીલા રંગમાં બતાવ્યો છે.
+Read topic=ટોપિક વાંચો
+Finish=પૂર્ણ કરો
+not answered=જવાબ આપ્યો નથી
+Course=કોર્સ
+Trade=ટ્રેડ
+Trade code=ટ્રેડ કોડ
+Scheme=યોજના
+Craftsmen Training Scheme=ક્રાફ્ટ્સમેન ટ્રેનિંગ સ્કીમ
+Level=લેવલ
+Duration=અવધિ
+One year=એક વર્ષ
+Sector=ક્ષેત્ર
+Apparel=એપેરલ (વસ્ત્ર)
+Entry=પ્રવેશ લાયકાત
+Class 8 pass, age 14+=ધોરણ 8 પાસ, ઉંમર 14+
+Batch size=બેચ સાઇઝ
+20 trainees=20 તાલીમાર્થી
+Training hours=તાલીમના કલાક
+Trade practical=ટ્રેડ પ્રેક્ટિકલ
+Trade theory=ટ્રેડ થિયરી
+Employability skills=એમ્પ્લોયબિલિટી સ્કિલ્સ
+Total=કુલ
+On-job training or group project=ઓન-જોબ ટ્રેનિંગ કે ગ્રુપ પ્રોજેક્ટ
+150 extra=150 વધારાના
+Optional courses=વૈકલ્પિક કોર્સ
+up to 240=240 સુધી
+CBT exam pattern=CBT પરીક્ષા પદ્ધતિ
+Questions=પ્રશ્નો
+Marks=ગુણ
+150 (2 each)=150 (દરેકના 2)
+Time=સમય
+2 hours=2 કલાક
+50 Q · 100 marks=50 પ્રશ્ન · 100 ગુણ
+25 Q · 50 marks=25 પ્રશ્ન · 50 ગુણ
+From the DGT guidelines for the July 2026 test. Check the latest circular before your exam.=જુલાઈ 2026 ની પરીક્ષા માટેની DGT માર્ગદર્શિકા મુજબ. પરીક્ષા પહેલાં નવો પરિપત્ર તપાસો.
+To pass and to appear=પાસ થવા અને પરીક્ષા આપવા
+Formative assessment=ફોર્મેટિવ એસેસમેન્ટ
+Attendance needed=જરૂરી હાજરી
+CBT fee (July 2026)=CBT ફી (જુલાઈ 2026)
+Job roles=નોકરીની ભૂમિકા
+General Tailor=જનરલ ટેલર
+Sampling Tailor=સેમ્પલિંગ ટેલર
+Dress Maker=ડ્રેસ મેકર
+Trainee tool kit=તાલીમાર્થી ટૂલ કિટ
+Measuring tape 150 cm=મેઝરિંગ ટેપ 150 સેમી
+Seam ripper=સીમ રિપર
+Thimble=થિમ્બલ (અંગૂઠી)
+Triangular tailor card scale=ત્રિકોણ ટેલર કાર્ડ સ્કેલ
+Plastic tailor square=પ્લાસ્ટિક ટેલર સ્ક્વેર
+French curve set=ફ્રેન્ચ કર્વ સેટ
+Thread cutter=થ્રેડ કટર
+Plastic scale=પ્લાસ્ટિક સ્કેલ
+Official sources=સત્તાવાર સ્રોત
+Syllabus (DGT PDF)=અભ્યાસક્રમ (DGT PDF)
+Exam notices (DGT)=પરીક્ષા સૂચનાઓ (DGT)
+Bharat Skills study material=ભારત સ્કિલ્સ અભ્યાસ સામગ્રી
+About=એપ વિશે
+App developer: Dhruvin Darji=એપ ડેવલપર: Dhruvin Darji
+Disclaimer: this is an AI generated app.=અસ્વીકરણ: આ AI દ્વારા બનાવેલી એપ છે.
+Lessons and questions were written with AI from the DGT syllabus and may contain mistakes. It is a study aid, not an official DGT or NCVT app, and it cannot promise which questions will appear. Verify with your instructor and official material.=પાઠ અને પ્રશ્નો DGT અભ્યાસક્રમ પરથી AI ની મદદથી લખાયા છે અને તેમાં ભૂલ હોઈ શકે. આ અભ્યાસ સહાયક છે, DGT કે NCVT ની સત્તાવાર એપ નથી, અને પરીક્ષામાં કયા પ્રશ્નો આવશે તેની ખાતરી આપી શકતી નથી. ઇન્સ્ટ્રક્ટર અને સત્તાવાર સામગ્રીથી ખાતરી કરો.
+Progress is saved only in this browser on this device.=પ્રગતિ ફક્ત આ ડિવાઇસના આ બ્રાઉઝરમાં સેવ થાય છે.
+Reset my progress=મારી પ્રગતિ રીસેટ કરો
+This erases all completed topics, scores and mistakes on this device.=આથી આ ડિવાઇસ પરના બધા પૂર્ણ ટોપિક, સ્કોર અને ભૂલો ભૂંસાઈ જશે.
+Erase progress=પ્રગતિ ભૂંસો
+Submit test=ટેસ્ટ જમા કરો
+Cancel=રદ કરો
+Hand stitches=હાથના ટાંકા
+Seams in cross-section=સીમનો આડછેદ
+Running stitch=રનિંગ સ્ટિચ
+Small even stitches in one line. Used for gathering and light seams.=એક લાઇનમાં નાના સરખા ટાંકા. ગેધર અને હળવી સીમ માટે.
+Basting (tacking)=બેસ્ટિંગ (કાચો ટાંકો)
+Long loose temporary stitches, removed later.=લાંબા ઢીલા કામચલાઉ ટાંકા, પછી કાઢી નખાય.
+Back stitch=બેક સ્ટિચ (બખિયા)
+Each stitch goes back to meet the last. Strong, looks like machine stitch.=દરેક ટાંકો પાછળ જઈ આગલા ટાંકાને મળે. મજબૂત, મશીન સિલાઈ જેવો દેખાય.
+Hemming=હેમિંગ (તુરપાઈ)
+Small slanting stitches that catch the folded edge to the cloth.=વાળેલી ધારને કાપડ સાથે પકડતા નાના ત્રાંસા ટાંકા.
+Blanket stitch=બ્લેન્કેટ સ્ટિચ
+Loops along an edge; neatens raw edges.=ધાર પર આંટા; કાચી ધાર સુઘડ કરે.
+Herringbone=હેરિંગબોન (મચ્છી ટાંકો)
+Crossed stitches worked left to right; holds hems on thick cloth.=ડાબેથી જમણે લેવાતા ચોકડી ટાંકા; જાડા કાપડની હેમ પકડે.
+Chain stitch=ચેઇન સ્ટિચ (સાંકળી)
+Linked loops; used for outlines and embroidery.=જોડાયેલા આંટા; આઉટલાઇન અને ભરતકામ માટે.
+Plain seam (pressed open)=પ્લેન સીમ (ખોલીને પ્રેસ કરેલી)
+Right sides together, one row, allowances pressed apart.=સીધી બાજુ સામસામે, એક સિલાઈ, એલાવન્સ ખોલીને પ્રેસ.
+French seam=ફ્રેન્ચ સીમ
+Stitch wrong sides together, trim, turn and stitch again to enclose edges.=ઊંધી બાજુ સામસામે સીવો, ટ્રિમ કરો, ઊલટાવી ફરી સીવી ધાર ઢાંકો.
+Lapped seam=લેપ્ડ સીમ
+One folded edge lies over the other and is top stitched.=એક વાળેલી ધાર બીજી પર મૂકી ઉપરથી સીવાય.
+Flat felled seam=ફ્લેટ ફેલ્ડ સીમ
+Edges interlock and two rows of stitching hold them flat.=ધાર એકબીજામાં ભેરવાય અને બે સિલાઈ તેને સપાટ રાખે.
+Spool pin=સ્પૂલ પિન
+Holds the thread cone or reel.=દોરાનો કોન કે રીલ પકડે.
+Thread take-up lever=થ્રેડ ટેક-અપ લીવર
+Feeds thread to the needle and pulls each stitch tight.=સોયને દોરો આપે અને દરેક ટાંકો ટાઇટ ખેંચે.
+Tension assembly=ટેન્શન એસેમ્બલી
+Discs that control how tight the upper thread is.=ઉપરના દોરાનું ખેંચાણ નિયંત્રિત કરતી ડિસ્ક.
+Needle bar and needle=નીડલ બાર અને સોય
+Moves up and down, carrying the thread through fabric.=ઉપર-નીચે ચાલી દોરાને કાપડમાંથી પસાર કરે.
+Presser foot=પ્રેસર ફૂટ
+Holds fabric flat against the feed dog.=કાપડને ફીડ ડોગ પર સપાટ દબાવી રાખે.
+Feed dog=ફીડ ડોગ
+Toothed part that moves fabric forward after each stitch.=દાંતાવાળો ભાગ, દરેક ટાંકા પછી કાપડ આગળ ખસેડે.
+Bobbin and hook=બોબીન અને હૂક
+Under the bed; supplies the lower thread and forms the lock.=બેડ નીચે; નીચેનો દોરો આપે અને લોક બનાવે.
+Stitch regulator=સ્ટિચ રેગ્યુલેટર
+Sets stitch length; the lever gives reverse stitching.=ટાંકાની લંબાઈ નક્કી કરે; લીવરથી રિવર્સ સિલાઈ.
+Hand wheel=હેન્ડ વ્હીલ
+Turns the machine by hand to raise or lower the needle.=સોય ઊંચી-નીચી કરવા મશીનને હાથથી ફેરવે.
+Upper thread keeps breaking=ઉપરનો દોરો વારંવાર તૂટે છે
+Re-thread from the spool with presser foot up=પ્રેસર ફૂટ ઊંચો કરી રીલથી ફરી દોરો પરોવો
+Loosen upper tension=ઉપરનું ટેન્શન ઢીલું કરો
+Change a bent or rough needle=વાંકી કે ખરબચડી સોય બદલો
+Use better thread and check for burrs=સારો દોરો વાપરો અને ખાંચા તપાસો
+Bobbin thread breaks=બોબીનનો દોરો તૂટે છે
+Check bobbin is wound evenly=બોબીન સરખી ભરાઈ છે કે તપાસો
+Insert it the correct way=તેને સાચી રીતે બેસાડો
+Clean lint from bobbin case=બોબીન કેસમાંથી રૂંછાં સાફ કરો
+Check bobbin case tension=બોબીન કેસનું ટેન્શન તપાસો
+Skipped stitches=ટાંકા છૂટે છે
+Fit a new needle, correct size and fully inserted=સાચી સાઇઝની નવી સોય પૂરેપૂરી બેસાડો
+Match needle system and point to fabric=નીડલ સિસ્ટમ અને પોઇન્ટ કાપડ મુજબ લો
+Re-thread=ફરી દોરો પરોવો
+Ask instructor to check hook timing=હૂક ટાઇમિંગ તપાસવા ઇન્સ્ટ્રક્ટરને કહો
+Loops under the fabric=કાપડ નીચે આંટા પડે છે
+Thread the upper path again, inside the tension discs=ટેન્શન ડિસ્કની અંદરથી ઉપરનો દોરો ફરી પરોવો
+Tighten upper tension=ઉપરનું ટેન્શન ટાઇટ કરો
+Check the take-up lever is threaded=ટેક-અપ લીવરમાં દોરો છે કે તપાસો
+Fabric puckers=કાપડ ચડી જાય છે (પકરિંગ)
+Reduce thread tension=દોરાનું ટેન્શન ઘટાડો
+Adjust stitch length=ટાંકાની લંબાઈ ગોઠવો
+Use finer needle and thread=બારીક સોય અને દોરો વાપરો
+Reduce presser foot pressure=પ્રેસર ફૂટનું દબાણ ઘટાડો
+Needle breaks=સોય તૂટે છે
+Do not pull the fabric=કાપડ ખેંચશો નહીં
+Use a heavier needle for thick cloth=જાડા કાપડ માટે ભારે સોય વાપરો
+Check the foot and needle are tight and aligned=ફૂટ અને સોય ટાઇટ અને સીધાં છે કે તપાસો
+Follow the broken needle policy=તૂટેલી સોય નીતિ અનુસરો
+Fabric does not move=કાપડ આગળ ખસતું નથી
+Raise the feed dog=ફીડ ડોગ ઊંચો કરો
+Set stitch length above zero=ટાંકાની લંબાઈ શૂન્યથી વધુ રાખો
+Increase presser foot pressure=પ્રેસર ફૂટનું દબાણ વધારો
+Clean lint from feed dog=ફીડ ડોગમાંથી રૂંછાં સાફ કરો
+Heavy or noisy running=મશીન ભારે કે અવાજ સાથે ચાલે છે
+Clean and oil marked points=સાફ કરી નિશાનવાળી જગ્યાએ તેલ પૂરો
+Check belt=બેલ્ટ તપાસો
+Remove tangled thread near the hook=હૂક પાસે ગૂંચાયેલો દોરો કાઢો
+Hand stitches, tools and machines=હાથના ટાંકા, સાધનો અને મશીન
+Seams, fullness, necklines, plackets, pockets, collars, sleeves=સીમ, ઘેર, ગળાં, પ્લેકેટ, ખિસ્સાં, કોલર, બાંય
+Fasteners and trimmings=ફાસ્ટનર અને ટ્રિમિંગ્સ
+Mending=મેન્ડિંગ (સમારકામ)
+Ladies suit: draft and stitch=લેડીઝ સૂટ: ડ્રાફ્ટ અને સિલાઈ
+Figures, measurements, patterns and sketching=આકૃતિ, માપ, પેટર્ન અને સ્કેચિંગ
+Garment construction, fitting and quality=ગારમેન્ટ બનાવટ, ફિટિંગ અને ક્વોલિટી
+Final project: four garments=અંતિમ પ્રોજેક્ટ: ચાર કપડાં
+Foundations of employability skills=એમ્પ્લોયબિલિટી સ્કિલ્સના પાયા
+Exploration and goal setting=સ્વ-શોધ અને લક્ષ્ય નિર્ધારણ
+Essential digital skills=જરૂરી ડિજિટલ કૌશલ્ય
+Introduction to Artificial Intelligence=આર્ટિફિશિયલ ઇન્ટેલિજન્સ પરિચય
+Financial and legal literacy=નાણાકીય અને કાનૂની સાક્ષરતા
+Communication skills=કમ્યુનિકેશન કૌશલ્ય
+Functional English=કામચલાઉ અંગ્રેજી
+Responsible and inclusive professional=જવાબદાર અને સમાવેશી વ્યાવસાયિક
+Workplace mindset and effectiveness=કાર્યસ્થળ અભિગમ અને અસરકારકતા
+Green skills=ગ્રીન સ્કિલ્સ
+Entrepreneurship=ઉદ્યોગસાહસિકતા
+Ready for apprenticeship and jobs=એપ્રેન્ટિસશિપ અને નોકરી માટે તૈયારી
+Followed safety rules and sat correctly=સલામતી નિયમ પાળ્યા અને સાચી રીતે બેઠા
+Threaded machine and wound bobbin without help=મદદ વિના દોરો પરોવ્યો અને બોબીન ભરી
+Stitch lines straight, even and on the mark=સિલાઈ સીધી, સરખી અને નિશાન પર
+Tools kept back in place, machine cleaned=સાધનો પાછાં મૂક્યાં, મશીન સાફ કર્યું
+Seam width even from start to end=સીમની પહોળાઈ શરૂથી અંત સુધી સરખી
+Curves and corners lie flat without puckers=વળાંક અને ખૂણા પકરિંગ વિના સપાટ
+Both sides of a pair match=જોડીની બંને બાજુ સરખી
+Raw edges hidden or finished, sample pressed=કાચી ધાર ઢાંકેલી કે ફિનિશ, નમૂનો પ્રેસ કરેલો
+Fasteners placed at marked, matching points=ફાસ્ટનર નિશાન કરેલા, સામસામા સ્થાને
+Stitches secure and hidden where needed=ટાંકા મજબૂત અને જરૂરી જગ્યાએ છુપાયેલા
+Buttonhole size suits the button=ગાજ બટનના માપનો
+Colour and grain matched=રંગ અને ગ્રેન મેળવ્યા
+Repair flat with no pulling=સમારકામ સપાટ, ખેંચાણ વિના
+Edges fully secured=ધાર પૂરેપૂરી મજબૂત
+Measurements transferred correctly to draft=માપ ડ્રાફ્ટમાં સાચાં ઉતાર્યાં
+All pieces labelled with grain and notches=બધા ટુકડા પર ગ્રેન અને નોચ લખ્યા
+Side seams, neckline and sleeves balanced=સાઇડ સીમ, ગળું અને બાંય સમતોલ
+Pressed and folded neatly=સુઘડ પ્રેસ અને ગડી
+Figure proportion follows head units=આકૃતિનું પ્રમાણ હેડ એકમ મુજબ
+Measurement chart complete and dated=માપ ચાર્ટ પૂરો અને તારીખ સાથે
+Layout saves fabric and follows grain=લેઆઉટમાં કાપડ બચત અને સાચો ગ્રેન
+Sketch shows front, back and details=સ્કેચમાં આગળ, પાછળ અને વિગતો
+Draft, estimate and layout done before cutting=કટિંગ પહેલાં ડ્રાફ્ટ, અંદાજ અને લેઆઉટ
+Fit checked and corrected=ફિટ તપાસી સુધાર્યું
+No loose threads, stains or skipped stitches=છૂટા દોરા, ડાઘ કે છૂટેલા ટાંકા નહીં
+Specification sheet matches the garment=સ્પેસિફિકેશન શીટ કપડા સાથે મળે છે
+Four garments chosen and approved=ચાર કપડાં પસંદ અને મંજૂર
+Specification sheet for each=દરેકની સ્પેસિફિકેશન શીટ
+Pattern for each=દરેકનો પેટર્ન
+Finished, pressed garments=તૈયાર, પ્રેસ કરેલાં કપડાં`.split('\n').forEach(l=>{const i=l.indexOf('=');if(l.startsWith('150 (2'))UI['150 (2 each)']=l.slice(13);else UI[l.slice(0,i).trim()]=l.slice(i+1)});
+UI['=']='=';
+const UIRX=[
+[/^(\d+) of (\d+) topics done$/,'$2 માંથી $1 ટોપિક પૂરા'],
+[/^(.*) · (\d+) of (\d+) topics$/,'$1 · $3 માંથી $2 ટોપિક'],
+[/^(\d+) of (\d+) topics$/,'$2 માંથી $1 ટોપિક'],
+[/^(\d+) topics$/,'$1 ટોપિક'],
+[/^(LO \d+|ES \d+|Project) · (\d+) hours$/,'$1 · $2 કલાક'],
+[/^(LO \d+) · (\d+) hours practical · (\d+) hours theory$/,'$1 · $2 કલાક પ્રેક્ટિકલ · $3 કલાક થિયરી'],
+[/^Project · Portfolio and finished garments$/,'પ્રોજેક્ટ · પોર્ટફોલિયો અને તૈયાર કપડાં'],
+[/^Best quiz score: not taken$/,'ક્વિઝનો શ્રેષ્ઠ સ્કોર: હજી આપી નથી'],
+[/^Best quiz score: (\d+%)$/,'ક્વિઝનો શ્રેષ્ઠ સ્કોર: $1'],
+[/^(.*) · Theory$/,'$1 · થિયરી'],[/^(.*) · Practical$/,'$1 · પ્રેક્ટિકલ'],[/^(.*) · Employability$/,'$1 · એમ્પ્લોયબિલિટી'],
+[/^(\d+) questions$/,'$1 પ્રશ્નો'],
+[/^Question (\d+) of (\d+)$/,'પ્રશ્ન $1 / $2'],
+[/^(\d+) of (\d+) correct$/,'$2 માંથી $1 સાચા'],
+[/^(\d+) of 150 · Pass$/,'150 માંથી $1 · પાસ'],[/^(\d+) of 150 · Not yet$/,'150 માંથી $1 · હજી બાકી'],
+[/^(\d+)\/150 · Pass$/,'$1/150 · પાસ'],[/^(\d+)\/150 · Not yet$/,'$1/150 · હજી બાકી'],
+[/^(.*) · Trade (\d+)\/100 · Employability (\d+)\/50$/,'$1 · ટ્રેડ $2/100 · એમ્પ્લોયબિલિટી $3/50'],
+[/^Trade theory (\d+\/100)$/,'ટ્રેડ થિયરી $1'],[/^Employability (\d+\/50)$/,'એમ્પ્લોયબિલિટી $1'],
+[/^Submit test now \((\d+) answered\)$/,'ટેસ્ટ હમણાં જમા કરો ($1 જવાબ આપ્યા)'],
+[/^(\d+) questions are unanswered\. Submit the test\?$/,'$1 પ્રશ્નો બાકી છે. ટેસ્ટ જમા કરવી છે?'],
+[/^About (.*) metres$/,'આશરે $1 મીટર'],
+[/^(\d+) of (\d+)$/,'$1 / $2']
+];
+let lang='en';
+try{lang=localStorage.getItem('sewtech-lang')==='gu'?'gu':'en'}catch(e){}
+function word(s){
+ if(s in UI)return UI[s];
+ let m=s.match(/^(Your answer|Correct|Read|Start|Continue): (.*)$/);
+ if(m)return {'Your answer':'તમારો જવાબ',Correct:'સાચો જવાબ',Read:'વાંચો',Start:'શરૂ કરો',Continue:'આગળ વધો'}[m[1]]+': '+word(m[2]);
+ m=s.match(/^(\d+)\. (.*)$/);if(m&&m[2] in UI)return m[1]+'. '+UI[m[2]];
+ m=s.match(/^((?:LO|ES) \d+|Project) · (.*)$/);if(m&&m[2] in UI)return m[1]+' · '+UI[m[2]];
+ for(const [r,t] of UIRX)if(r.test(s))return s.replace(r,t);
+ return s}
+/* translate interface text nodes under an element */
+function localise(root){if(lang!=='gu')return;
+ const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n;
+ while(n=w.nextNode()){const s=n.nodeValue.trim();if(!s)continue;const t=word(s);if(t!==s)n.nodeValue=n.nodeValue.replace(s,()=>t)}
+ root.querySelectorAll('[placeholder]').forEach(e=>{e.placeholder=word(e.placeholder)})}
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+/* ---------- data index ---------- */
+const ALL=[];
+UNITS.forEach(u=>u.topics.forEach((x,i)=>{x.id=u.id+'-'+i;x.u=u;x.es=false;ALL.push(x)}));
+ES.forEach((m,j)=>{const u={id:'es'+j,code:'ES '+(j+1),name:m.name,color:'#30b0c7',topics:m.topics,hrs:m.hrs};ES[j]=u;m.topics.forEach((x,i)=>{x.id=u.id+'-'+i;x.u=u;x.es=true;ALL.push(x)})});
+const QS=[];ALL.forEach(x=>x.q.forEach((q,i)=>QS.push({id:x.id+':'+i,q:q[0],a:q[1],o:q.slice(1),x})));
+const PICK=x=>[x.t,x.d,x.p,x.q];
+UNITS.concat(ES).forEach(u=>u.topics.forEach((x,i)=>{x.L={en:PICK(x)};const v=G[u.id][i];x.L.gu=[v[0],v[1],v[2].split('~'),v[3].map(s=>s.split('|'))]}));
+function setData(){ALL.forEach(x=>{[x.t,x.d,x.p,x.q]=x.L[lang]});QS.forEach(c=>{const q=c.x.q[+c.id.split(':')[1]];c.q=q[0];c.a=q[1];c.o=q.slice(1)});}
+function setLang(l){if(l===lang)return;const old=quiz&&quiz.l.map((c,i)=>{const b=QS.find(q=>q.id===c.id);return {o:c.o.map(s=>b.o.indexOf(s)),a:quiz.ans[i]==null?null:b.o.indexOf(quiz.ans[i])}});
+ lang=l;try{localStorage.setItem('sewtech-lang',l)}catch(e){}setData();
+ if(old)quiz.l=quiz.l.map((c,i)=>{const b=QS.find(q=>q.id===c.id);if(old[i].a!=null)quiz.ans[i]=b.o[old[i].a];return {...b,o:old[i].o.map(k=>b.o[k])}});
+ $('#sheet').hidden=true;const y=scrollY;render();scrollTo(0,y)}
+const byId=id=>ALL.find(x=>x.id===id), unit=id=>UNITS.concat(ES).find(u=>u.id===id);
+/* ---------- saved progress ---------- */
+const KEY='sewtech-v1';
+let S={done:{},wrong:{},best:{},mocks:[],checks:{},name:''};
+try{Object.assign(S,JSON.parse(localStorage.getItem(KEY))||{})}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const count=list=>list.filter(x=>S.done[x.id]).length;
+const pct=list=>list.length?Math.round(count(list)/list.length*100):0;
+const ring=(p,size,col)=>{const r=size/2-7,c=2*Math.PI*r;return `<svg class="ring" width="${size}" height="${size}" role="img" aria-label="${p}% complete"><circle cx="${size/2}" cy="${size/2}" r="${r}" fill="none" stroke="var(--fill)" stroke-width="9"/><circle cx="${size/2}" cy="${size/2}" r="${r}" fill="none" stroke="${col}" stroke-width="9" stroke-linecap="round" stroke-dasharray="${c}" stroke-dashoffset="${c*(1-p/100)}" transform="rotate(-90 ${size/2} ${size/2})"/><text x="50%" y="50%" dy=".36em" text-anchor="middle" fill="var(--text)" font-weight="700" font-size="${size/5}">${p}%</text></svg>`};
+const chev='<svg class="chev" width="8" height="14" viewBox="0 0 8 14"><path d="M1 1l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2"/></svg>';
+const row=(go,title,sub,right,icon,col)=>`<button class="row" data-go="${go}">${icon?`<span class="ic" style="background:${col}">${icon}</span>`:''}<span class="rt"><b>${title}</b>${sub?`<small>${sub}</small>`:''}</span>${right?`<span class="rr">${right}</span>`:''}${chev}</button>`;
+const group=(h,body,foot)=>`${h?`<h2>${h}</h2>`:''}<div class="group">${body}</div>${foot?`<p class="foot">${foot}</p>`:''}`;
+const unitRow=u=>row('unit/'+u.id,esc(u.name),`${u.code} · ${count(u.topics)} of ${u.topics.length} topics`,pct(u.topics)+'%',u.code.replace(/^(LO|ES) /,'').replace('Project','P'),u.color);
+const topicRow=x=>row('topic/'+x.id,esc(x.t),x.es?'Employability skill':(x.k==='P'?'Practical':'Theory'),'',S.done[x.id]?'✓':'',S.done[x.id]?'var(--green)':'var(--fill)');
+/* ---------- router ---------- */
+let stack=['home'],quiz=null,timer=null;
+const TABS={home:'home',learn:'learn',unit:'learn',topic:'learn',lab:'lab',stitch:'lab',machine:'lab',fault:'lab',cards:'lab',calc:'lab',exam:'exam',quiz:'exam',info:'info'};
+function go(path,replace){const root=path.split('/')[0];
+ if(['home','learn','lab','exam','info'].includes(path))stack=[path];else if(replace)stack[stack.length-1]=path;else stack.push(path);
+ if(root!=='quiz')stopTimer();render();scrollTo(0,0)}
+function back(){stack.pop();if(!stack.length)stack=['home'];stopTimer();render();scrollTo(0,0)}
+function render(){const [v,a]=stack[stack.length-1].split('/');const [title,html,after]=VIEWS[v](a);
+ $('#view').innerHTML=`<h1>${title}</h1>${html}`;$('#back').hidden=stack.length<2;$('#navtitle').textContent=title.replace(/<[^>]+>/g,'');
+ document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-current',b.dataset.go===TABS[v]));after&&after();document.documentElement.lang=lang;document.querySelectorAll('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===lang));
+ [$('#view'),$('#navtitle')].forEach(localise);chrome()}
+const NAV={};function chrome(){document.querySelectorAll('nav button,#back').forEach((b,i)=>{const n=b.lastChild;NAV[i]=NAV[i]||n.nodeValue.trim();n.nodeValue=lang==='gu'?word(NAV[i]):NAV[i]})}
+/* ---------- views ---------- */
+const VIEWS={
+home(){const trade=ALL.filter(x=>!x.es),es=ALL.filter(x=>x.es),th=trade.filter(x=>x.k==='T'),pr=trade.filter(x=>x.k==='P');
+ const next=ALL.find(x=>!S.done[x.id]);
+ const bar=(n,l)=>`<div class="bar"><span>${n}</span><span>${count(l)}/${l.length}</span><i><s style="width:${pct(l)}%"></s></i></div>`;
+ return ['Sewing Technology',`<p class="sub">CTS · NSQF Level 2.5 · One year</p>
+ <div class="card hero">${ring(pct(ALL),118,'var(--tint)')}<div><b>Course completion</b><small>${count(ALL)} of ${ALL.length} topics done</small>${bar('Theory',th)}${bar('Practical',pr)}${bar('Employability',es)}</div></div>
+ ${next?`<button class="primary" data-go="topic/${next.id}">${count(ALL)?'Continue':'Start'}: ${esc(next.t)}</button>`:'<div class="card"><b>All topics complete.</b> Now keep taking mock tests.</div>'}
+ ${group('Quick practice',row('quiz/daily','Daily 10','Ten mixed questions','','?','#ff9500')+row('quiz/wrong','Mistake notebook','Questions you got wrong',Object.keys(S.wrong).length,'!','#ff3b30')+row('exam','Mock exam','75 questions, 2 hours',S.mocks.length?S.mocks[0].total+'/150':'','✎','#007aff'))}
+ ${group('Trade units',UNITS.map(unitRow).join(''))}`]},
+learn(){return ['Learn',`<input id="q" type="search" placeholder="Search all topics" aria-label="Search all topics"><div id="res"></div><div id="units">${group('Trade theory and practical',UNITS.map(unitRow).join(''),'Hours: 840 practical and 240 theory.')}${group('Employability skills (120 hours)',ES.map(unitRow).join(''),'25 of the 75 exam questions come from this subject.')}</div>`,
+ ()=>$('#q').oninput=e=>{const s=e.target.value.trim().toLowerCase();$('#units').hidden=!!s;const m=s?ALL.filter(x=>(x.L.en.slice(0,3).join(' ')+' '+x.L.gu.slice(0,3).join(' ')).toLowerCase().includes(s)):[];$('#res').innerHTML=s?(m.length?group(m.length+' topics',m.map(topicRow).join('')):'<p class="foot">No topic found. Try a shorter word, such as "seam".</p>'):'';localise($('#res'))}]},
+unit(id){const u=unit(id);const meta=u.hrs?`${u.hrs} hours`:u.p?`${u.p} hours practical · ${u.th} hours theory`:'Portfolio and finished garments';
+ return [esc(u.name),`<p class="sub">${u.code} · ${meta}</p><div class="card hero">${ring(pct(u.topics),84,u.color)}<div><b>${count(u.topics)} of ${u.topics.length} topics</b><small>Best quiz score: ${S.best[id]!=null?S.best[id]+'%':'not taken'}</small></div></div>
+ <button class="primary" data-go="quiz/${id}">Take unit quiz</button>${group('Topics',u.topics.map(topicRow).join(''))}
+ ${u.check?group('My practical checklist',u.check.map((c,i)=>`<label class="row"><span class="rt">${c}</span><input type="checkbox" class="sw" data-check="${id}:${i}" ${S.checks[id+':'+i]?'checked':''}></label>`).join(''),'A self-practice checklist, not the official marking sheet.'):''}`]},
+topic(id){const x=byId(id),i=ALL.indexOf(x),p=ALL[i-1],n=ALL[i+1];
+ return [esc(x.t),`<p class="sub">${x.u.code} · ${x.es?'Employability':x.k==='P'?'Practical':'Theory'}</p>
+ <div class="card"><p>${esc(x.d)}</p></div>${group('Remember',x.p.map(s=>`<div class="row plain">${esc(s)}</div>`).join(''))}
+ <h2>Check yourself</h2>${x.q.map((q,k)=>`<details class="card"><summary>${esc(q[0])}</summary><p class="ans">${esc(q[1])}</p></details>`).join('')}
+ <button class="primary ${S.done[id]?'done':''}" data-done="${id}">${S.done[id]?'✓ Completed (tap to undo)':'Mark as completed'}</button>
+ <div class="pair">${p?`<button data-swap="topic/${p.id}">‹ Previous</button>`:'<span></span>'}${n?`<button data-swap="topic/${n.id}">Next ›</button>`:''}</div>`]},
+lab(){return ['Lab',`<p class="sub">Learn by seeing and doing</p>${group('',row('stitch','Stitch and seam lab','Drawings of hand stitches and seams','','✂','#af52de')+row('machine','Machine explorer','Tap the parts of a lock stitch machine','','⚙','#8e8e93')+row('fault','Fault finder','Pick a problem, find the fix','','!','#ff3b30')+row('cards','Flashcards','Flip to revise any unit','','↻','#34c759')+row('calc','Tailor calculator','Units and rough fabric need','','=','#ff9500'))}`]},
+stitch(){return ['Stitch lab',STITCH.map(([g,l])=>`<h2>${g}</h2>${l.map(([n,d,svg])=>`<div class="card"><b>${n}</b><svg class="draw" viewBox="0 0 300 70" role="img" aria-label="${n} diagram">${svg}</svg><small>${d}</small></div>`).join('')}`).join('')]},
+machine(){return ['Machine explorer',`<p class="sub">Tap a number</p><div class="card"><svg viewBox="0 0 320 210" class="machine"><g fill="var(--fill)" stroke="var(--text2)" stroke-width="2"><path d="M40 60q0-30 35-30h180q30 0 30 30v100h-45V75H95v55H50V100H40z"/><rect x="15" y="160" width="290" height="22" rx="6"/><circle cx="290" cy="80" r="24"/><rect x="215" y="10" width="12" height="20"/></g><path d="M68 130v26M55 158h30" stroke="var(--text)" stroke-width="3" fill="none"/>${PARTS.map((p,i)=>`<g class="pin" tabindex="0" role="button" aria-label="${p[0]}" data-part="${i}"><circle cx="${p[2]}" cy="${p[3]}" r="11"/><text x="${p[2]}" y="${p[3]}" dy=".35em">${i+1}</text></g>`).join('')}</svg></div><div class="card" id="part"><b>Choose a part</b><p>The drawing is simplified; match each part on your own machine.</p></div>${group('All parts',PARTS.map((p,i)=>`<button class="row" data-part="${i}"><span class="rt"><b>${i+1}. ${p[0]}</b><small>${p[1]}</small></span></button>`).join(''))}`]},
+fault(){return ['Fault finder',`<p class="sub">What is going wrong?</p>${FAULTS.map(f=>`<details class="card"><summary>${f[0]}</summary><ol>${f[1].split('~').map(s=>`<li>${s}</li>`).join('')}</ol></details>`).join('')}<p class="foot">Switch off the machine before touching the needle area. Ask your instructor about timing faults.</p>`]},
+cards(){let list=[],i=0,flip=false;const opts=UNITS.concat(ES).map(u=>`<option value="${u.id}">${u.code} · ${esc(u.name)}</option>`).join('');
+ const draw=()=>{const x=list[i];$('#fc').innerHTML=flip?`<small>Answer</small><p>${esc(x.d)}</p>`:`<small>Explain this in your own words, then tap</small><b>${esc(x.t)}</b>`;$('#fn').textContent=`${i+1} of ${list.length}`;localise($('#fc'));localise($('#fn'))};
+ return ['Flashcards',`<select id="fs" aria-label="Choose unit">${opts}</select><button class="card flash" id="fc"></button><p class="foot" id="fn"></p><div class="pair"><button id="fp">‹ Back</button><button id="fx">Next ›</button></div>`,()=>{const load=()=>{list=unit($('#fs').value).topics;i=0;flip=false;draw()};$('#fs').onchange=load;$('#fc').onclick=()=>{flip=!flip;draw()};$('#fx').onclick=()=>{i=(i+1)%list.length;flip=false;draw()};$('#fp').onclick=()=>{i=(i+list.length-1)%list.length;flip=false;draw()};load()}]},
+calc(){return ['Tailor calculator',`<h2>Unit converter</h2><div class="card form"><label>Inches <input id="in" type="number" inputmode="decimal" min="0"></label><label>Centimetres <input id="cm" type="number" inputmode="decimal" min="0"></label></div>
+ <h2>Rough fabric need</h2><div class="card form"><label>Garment <select id="g">${Object.keys(FAB).map(k=>`<option>${k}</option>`).join('')}</select></label><label>Garment length (inch) <input id="len" type="number" inputmode="decimal" value="40" min="1"></label><output id="out"></output></div><p class="foot">A thumb-rule estimate for adult sizes on 44 inch (112 cm) fabric with no print matching. Always confirm with a layout.</p>`,
+ ()=>{$('#in').oninput=e=>$('#cm').value=e.target.value?(e.target.value*2.54).toFixed(2):'';$('#cm').oninput=e=>$('#in').value=e.target.value?(e.target.value/2.54).toFixed(2):'';
+ const f=()=>{const [n,extra]=FAB[$('#g').value],L=+$('#len').value;$('#out').textContent=L>0?`About ${((n*L+extra)*0.0254).toFixed(2)} metres`:'Enter the length';localise($('#out'))};$('#g').onchange=$('#len').oninput=f;f()}]},
+exam(){const h=S.mocks.map(m=>`<div class="row plain"><span class="rt"><b>${m.total}/150 · ${m.pass?'Pass':'Not yet'}</b><small>${m.date} · Trade ${m.tt}/100 · Employability ${m.es}/50</small></span></div>`).join('');
+ return ['Exam',`<div class="card"><b>Full mock test</b><p>50 trade theory and 25 employability questions, 2 marks each, 2 hours. You need 33% in each part.</p></div><button class="primary" data-go="quiz/mock">Start mock exam</button>
+ ${group('Practice',row('quiz/trade','Trade theory drill','25 questions','','T','#007aff')+row('quiz/es','Employability drill','25 questions','','E','#30b0c7')+row('quiz/all','Whole question bank',QS.length+' questions','','∞','#5856d6')+row('quiz/wrong','Mistake notebook','Clears when you answer correctly',Object.keys(S.wrong).length,'!','#ff3b30'))}
+ ${h?group('Past mock results',h):''}
+ <h2>Practical exam tips</h2><div class="card"><ol><li>Read the whole job paper before cutting.</li><li>Check grain, then draft and mark.</li><li>Stitch a test on a scrap to set tension.</li><li>Press at each step.</li><li>Trim threads and check measurements before you submit.</li><li>Revise for viva: tools, machine parts, seams, faults.</li></ol></div>`]},
+quiz(id){const mock=id==='mock';
+ if(!quiz||quiz.id!==id){let l;const tr=QS.filter(q=>!q.x.es),es=QS.filter(q=>q.x.es);
+  if(mock)l=shuffle(tr).slice(0,50).concat(shuffle(es).slice(0,25));else if(id==='daily')l=shuffle(QS).slice(0,10);else if(id==='wrong')l=shuffle(QS.filter(q=>S.wrong[q.id]));else if(id==='trade')l=shuffle(tr).slice(0,25);else if(id==='es')l=shuffle(es).slice(0,25);else if(id==='all')l=shuffle(QS);else l=shuffle(QS.filter(q=>q.x.u.id===id));
+  quiz={id,l:l.map(q=>({...q,o:shuffle(q.o)})),i:0,ans:[],end:mock?Date.now()+72e5:0,fin:false}}
+ const Q=quiz,name=mock?'Mock exam':unit(id)?'Unit quiz':'Practice';
+ if(!Q.l.length)return [name,'<div class="card"><b>Nothing to revise.</b><p>Questions you answer wrongly will appear here.</p></div>'];
+ if(Q.fin){const ok=Q.l.filter((q,i)=>Q.ans[i]===q.a).length,miss=Q.l.map((q,i)=>[q,Q.ans[i]]).filter(([q,a])=>a!==q.a);
+  let head=`<div class="card hero">${ring(Math.round(ok/Q.l.length*100),100,'var(--green)')}<div><b>${ok} of ${Q.l.length} correct</b></div></div>`;
+  if(mock){const m=S.mocks[0];head=`<div class="card hero">${ring(Math.round(m.total/1.5),100,m.pass?'var(--green)':'var(--red)')}<div><b>${m.total} of 150 · ${m.pass?'Pass':'Not yet'}</b><small>Trade theory ${m.tt}/100<br>Employability ${m.es}/50</small></div></div>`}
+  return ['Result',head+`<button class="primary" data-retry="1">Try again</button>`+(miss.length?'<h2>Revise these</h2>'+miss.map(([q,a])=>`<div class="card"><b>${esc(q.q)}</b><p class="bad">Your answer: ${a?esc(a):'not answered'}</p><p class="ans">Correct: ${esc(q.a)}</p><button class="link" data-go="topic/${q.x.id}">Read: ${esc(q.x.t)}</button></div>`).join(''):'<p class="foot">Every answer was correct.</p>')]}
+ const q=Q.l[Q.i],a=Q.ans[Q.i],show=!mock&&a!=null;
+ return [name,`<div class="meta"><span>Question ${Q.i+1} of ${Q.l.length}</span>${mock?'<span id="clock"></span>':''}</div><div class="prog"><s style="width:${(Q.i+1)/Q.l.length*100}%"></s></div>
+ <div class="card qq"><b>${esc(q.q)}</b></div><div class="group">${q.o.map((o,k)=>`<button class="row opt ${show?(o===q.a?'right':o===a?'wrong':''):o===a?'picked':''}" data-ans="${k}" ${show?'disabled':''}>${esc(o)}</button>`).join('')}</div>
+ ${show?`<p class="foot">${a===q.a?'Correct.':'The correct answer is marked in green.'} <button class="link" data-go="topic/${q.x.id}">Read topic</button></p>`:''}
+ <div class="pair">${Q.i?'<button data-step="-1">‹ Previous</button>':'<span></span>'}${Q.i<Q.l.length-1?'<button data-step="1">Next ›</button>':'<button data-finish="1">Finish</button>'}</div>
+ ${mock?`<button class="link center" data-finish="ask">Submit test now (${Q.ans.filter(Boolean).length} answered)</button>`:''}`,mock?startTimer:null]},
+info(){const kv=l=>l.map(([k,v])=>`<div class="row plain kv"><span>${k}</span><b>${v}</b></div>`).join('');
+ return ['Info',
+ group('Course',kv([['Trade','Sewing Technology'],['Trade code','DGT/1011'],['Scheme','Craftsmen Training Scheme'],['Level','NSQF 2.5'],['Duration','One year'],['Sector','Apparel'],['Entry','Class 8 pass, age 14+'],['Batch size','20 trainees']]))
+ +group('Training hours',kv([['Trade practical','840'],['Trade theory','240'],['Employability skills','120'],['Total','1200'],['On-job training or group project','150 extra'],['Optional courses','up to 240']]))
+ +group('CBT exam pattern',kv([['Questions','75'],['Marks','150 (2 each)'],['Time','2 hours'],['Trade theory','50 Q · 100 marks'],['Employability','25 Q · 50 marks']]),'From the DGT guidelines for the July 2026 test. Check the latest circular before your exam.')
+ +group('To pass and to appear',kv([['Trade theory','33%'],['Employability','33%'],['Trade practical','60%'],['Formative assessment','60%'],['Attendance needed','80%'],['CBT fee (July 2026)','₹213']]))
+ +group('Job roles',kv([['1','General Tailor'],['2','Sampling Tailor'],['3','Dress Maker']]))
+ +group('Trainee tool kit',['Measuring tape 150 cm','Seam ripper','Thimble','Triangular tailor card scale','Plastic tailor square','French curve set','Thread cutter','Plastic scale'].map(s=>`<div class="row plain">${s}</div>`).join(''))
+ +group('Official sources',[['Syllabus (DGT PDF)','https://dgt.gov.in/sites/default/files/2025-01/Sewing%20Technology_CTS2.0_NSQF-2.5.pdf'],['Exam notices (DGT)','https://dgt.gov.in/en/exam-corner'],['Bharat Skills study material','https://bharatskills.gov.in/Home/CTS']].map(([n,u])=>`<a class="row" href="${u}" target="_blank" rel="noopener"><span class="rt">${n}</span>${chev}</a>`).join(''))
+ +`<h2>About</h2><div class="card"><b>App developer: Dhruvin Darji</b><p><strong>Disclaimer: this is an AI generated app.</strong> Lessons and questions were written with AI from the DGT syllabus and may contain mistakes. It is a study aid, not an official DGT or NCVT app, and it cannot promise which questions will appear. Verify with your instructor and official material.</p></div>
+ <p class="foot">Progress is saved only in this browser on this device.</p><button class="link center danger" data-reset="1">Reset my progress</button>`]}
+};
+/* ---------- quiz helpers ---------- */
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a}
+function finish(){const Q=quiz;Q.fin=true;stopTimer();
+ Q.l.forEach((q,i)=>{if(Q.ans[i]===q.a)delete S.wrong[q.id];else if(Q.ans[i]||Q.id==='mock')S.wrong[q.id]=1});
+ const ok=f=>Q.l.filter((q,i)=>f(q)&&Q.ans[i]===q.a).length;
+ if(Q.id==='mock'){const tt=ok(q=>!q.x.es)*2,es=ok(q=>q.x.es)*2;S.mocks.unshift({tt,es,total:tt+es,pass:tt>=33&&es>=16.5,date:new Date().toLocaleDateString('en-IN')});S.mocks=S.mocks.slice(0,5)}
+ else if(unit(Q.id))S.best[Q.id]=Math.max(S.best[Q.id]||0,Math.round(ok(()=>true)/Q.l.length*100));
+ save();render();scrollTo(0,0)}
+function startTimer(){stopTimer();const tick=()=>{const s=Math.max(0,Math.round((quiz.end-Date.now())/1000));const c=$('#clock');if(c)c.textContent=`${s/3600|0}:${String(s/60%60|0).padStart(2,'0')}:${String(s%60).padStart(2,'0')}`;if(!s)finish()};tick();if(!quiz.fin)timer=setInterval(tick,1000)}
+function stopTimer(){clearInterval(timer)}
+function ask(msg,yes,fn){const d=$('#sheet');d.innerHTML=`<div><p>${msg}</p><button class="primary" id="yes">${yes}</button><button class="link center" id="no">Cancel</button></div>`;d.hidden=false;localise(d);$('#yes').onclick=()=>{d.hidden=true;fn()};$('#no').onclick=()=>d.hidden=true}
+/* ---------- events ---------- */
+document.addEventListener('click',e=>{const t=e.target.closest('[data-go],[data-swap],[data-done],[data-ans],[data-step],[data-finish],[data-retry],[data-reset],[data-part],#back');if(!t)return;const d=t.dataset;
+ if(t.id==='back')return back();
+ if(d.go){if(d.go.startsWith('quiz/'))quiz=quiz&&!quiz.fin&&d.go==='quiz/'+quiz.id&&quiz.id==='mock'?quiz:null;return go(d.go)}
+ if(d.swap)return go(d.swap,true);
+ if(d.done){S.done[d.done]?delete S.done[d.done]:S.done[d.done]=1;save();return render()}
+ if(d.ans!=null){const q=quiz.l[quiz.i];quiz.ans[quiz.i]=q.o[d.ans];if(quiz.id!=='mock'){if(q.o[d.ans]===q.a)delete S.wrong[q.id];else S.wrong[q.id]=1;save()}return render()}
+ if(d.step){quiz.i+=+d.step;return render()}
+ if(d.finish){const left=quiz.l.length-quiz.ans.filter(Boolean).length;return quiz.id==='mock'&&left?ask(`${left} questions are unanswered. Submit the test?`,'Submit test',finish):finish()}
+ if(d.retry){quiz=null;return render()}
+ if(d.reset)return ask('This erases all completed topics, scores and mistakes on this device.','Erase progress',()=>{S={done:{},wrong:{},best:{},mocks:[],checks:{}};save();go('home')});
+ if(d.part!=null){const p=PARTS[d.part];$('#part').innerHTML=`<b>${+d.part+1}. ${p[0]}</b><p>${p[1]}</p>`;localise($('#part'));document.querySelectorAll('.pin').forEach(g=>g.classList.toggle('on',g.dataset.part===d.part))}
+});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-lang]');if(b)setLang(b.dataset.lang)});
+document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches('.pin')){e.preventDefault();e.target.dispatchEvent(new MouseEvent('click',{bubbles:true}))}});
+document.addEventListener('change',e=>{const k=e.target.dataset.check;if(k){e.target.checked?S.checks[k]=1:delete S.checks[k];save()}});
+/* ---------- lab data ---------- */
+const PARTS=[['Spool pin','Holds the thread cone or reel.',221,16],['Thread take-up lever','Feeds thread to the needle and pulls each stitch tight.',62,55],['Tension assembly','Discs that control how tight the upper thread is.',95,62],['Needle bar and needle','Moves up and down, carrying the thread through fabric.',68,118],['Presser foot','Holds fabric flat against the feed dog.',92,150],['Feed dog','Toothed part that moves fabric forward after each stitch.',62,171],['Bobbin and hook','Under the bed; supplies the lower thread and forms the lock.',130,171],['Stitch regulator','Sets stitch length; the lever gives reverse stitching.',262,140],['Hand wheel','Turns the machine by hand to raise or lower the needle.',290,80]];
+const FAULTS=[['Upper thread keeps breaking','Re-thread from the spool with presser foot up~Loosen upper tension~Change a bent or rough needle~Use better thread and check for burrs'],['Bobbin thread breaks','Check bobbin is wound evenly~Insert it the correct way~Clean lint from bobbin case~Check bobbin case tension'],['Skipped stitches','Fit a new needle, correct size and fully inserted~Match needle system and point to fabric~Re-thread~Ask instructor to check hook timing'],['Loops under the fabric','Thread the upper path again, inside the tension discs~Tighten upper tension~Check the take-up lever is threaded'],['Fabric puckers','Reduce thread tension~Adjust stitch length~Use finer needle and thread~Reduce presser foot pressure'],['Needle breaks','Do not pull the fabric~Use a heavier needle for thick cloth~Check the foot and needle are tight and aligned~Follow the broken needle policy'],['Fabric does not move','Raise the feed dog~Set stitch length above zero~Increase presser foot pressure~Clean lint from feed dog'],['Heavy or noisy running','Clean and oil marked points~Check belt~Remove tangled thread near the hook']];
+const FAB={'Kurti / top':[2,10],'Kameez with sleeves':[2,26],'Frock (child)':[2,10],'Gents kurta':[2,26],'Casual shirt':[2,24],'Night gown':[2,20]};
+const F=y=>`<path d="M8 ${y}H292" stroke="var(--sep)" stroke-width="14"/>`,P=(d,c='var(--tint)')=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="3" stroke-linecap="round"/>`,rep=(n,f)=>Array.from({length:n},(_,i)=>f(20+i*(260/n))).join('');
+const STITCH=[['Hand stitches',[
+['Running stitch','Small even stitches in one line. Used for gathering and light seams.',F(35)+P('M20 35H280').replace('/>',' stroke-dasharray="14 10"/>')],
+['Basting (tacking)','Long loose temporary stitches, removed later.',F(35)+P('M20 35H280').replace('/>',' stroke-dasharray="30 14"/>')],
+['Back stitch','Each stitch goes back to meet the last. Strong, looks like machine stitch.',F(35)+rep(10,x=>P(`M${x} 35h23`))],
+['Hemming','Small slanting stitches that catch the folded edge to the cloth.',F(48)+rep(12,x=>P(`M${x} 56l12-28`))],
+['Blanket stitch','Loops along an edge; neatens raw edges.',F(50)+rep(11,x=>P(`M${x} 18v36h24`))],
+['Herringbone','Crossed stitches worked left to right; holds hems on thick cloth.',F(35)+rep(8,x=>P(`M${x} 52L${x+30} 18M${x+18} 18L${x+48} 52`))],
+['Chain stitch','Linked loops; used for outlines and embroidery.',F(35)+rep(13,x=>`<ellipse cx="${x+10}" cy="35" rx="13" ry="7" fill="none" stroke="var(--tint)" stroke-width="3"/>`)]]],
+['Seams in cross-section',[
+['Plain seam (pressed open)','Right sides together, one row, allowances pressed apart.',P('M15 30H150V55H95','var(--text2)')+P('M285 30H150V55H205','var(--text2)')+P('M140 22V40M160 22V40')],
+['French seam','Stitch wrong sides together, trim, turn and stitch again to enclose edges.',P('M15 30H170V58H120','var(--text2)')+P('M15 40H158V50H120','var(--text2)')+P('M285 30H182V66H120','var(--text2)')+P('M145 20V70')],
+['Lapped seam','One folded edge lies over the other and is top stitched.',P('M15 30H180','var(--text2)')+P('M285 44H120','var(--text2)')+P('M140 20V54M165 20V54')],
+['Flat felled seam','Edges interlock and two rows of stitching hold them flat.',P('M15 24H185V40H135','var(--text2)')+P('M285 48H115V32H175','var(--text2)')+P('M145 14V58M160 14V58')]]]];
+setData();render();
+
+</script>
+</body>
+</html>
